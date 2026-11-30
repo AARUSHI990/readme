@@ -1,0 +1,470 @@
+
+import UIKit
+import SnapKit
+
+class DashboardViewController: UIViewController {
+
+    // MARK: - UI Elements
+
+    private let scrollView = UIScrollView()
+    private let contentView = UIView()
+
+    private let greetingLabel = UILabel()
+    private let nameLabel = UILabel()
+    private let searchField = UITextField()
+
+    private let promoCard = UIView()
+    private let promoTitle = UILabel()
+    private let promoSubtitle = UILabel()
+    private let promoButton = UIButton(type: .system)
+    private let crownImage = UIImageView()
+
+    private let quickActionTitle = UILabel()
+    private let quickActionsStack = UIStackView()
+
+    private let tasksTitle = UILabel()
+    private let seeAllButton = UIButton(type: .system)
+    private let tasksStack = UIStackView()
+
+    private let bottomBar = UIStackView()
+
+    // MARK: - View Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        view.backgroundColor = .systemBackground
+
+        setupUI()
+        setupLayout()
+    }
+
+    // MARK: - Setup UI
+
+    private func setupUI() {
+
+        // Greeting
+        greetingLabel.text = "Good morning,"
+        greetingLabel.font = .systemFont(ofSize: 16)
+        greetingLabel.textColor = .secondaryLabel
+
+        nameLabel.text = "Alex 👋"
+        nameLabel.font = .systemFont(ofSize: 30, weight: .bold)
+
+        // Search Field
+        searchField.placeholder = "Search anything..."
+        searchField.backgroundColor = .secondarySystemBackground
+        searchField.layer.cornerRadius = 14
+        searchField.leftView = UIImageView(
+            image: UIImage(systemName: "magnifyingglass")
+        )
+        searchField.leftView?.tintColor = .secondaryLabel
+        searchField.leftViewMode = .always
+
+        // Promo Card
+        promoCard.backgroundColor = .systemBlue
+        promoCard.layer.cornerRadius = 20
+        promoCard.clipsToBounds = true
+
+        promoTitle.text = "Upgrade to Pro"
+        promoTitle.font = .boldSystemFont(ofSize: 22)
+        promoTitle.textColor = .white
+
+        promoSubtitle.text = "Unlock all premium features"
+        promoSubtitle.font = .systemFont(ofSize: 14)
+        promoSubtitle.textColor = .white
+
+        promoButton.setTitle("Explore now →", for: .normal)
+        promoButton.backgroundColor = .white
+        promoButton.setTitleColor(.systemBlue, for: .normal)
+        promoButton.layer.cornerRadius = 12
+
+        promoButton.addTarget(
+            self,
+            action: #selector(promoButtonTapped),
+            for: .touchUpInside
+        )
+
+        crownImage.image = UIImage(systemName: "crown.fill")
+        crownImage.tintColor = .systemYellow
+        crownImage.contentMode = .scaleAspectFit
+
+        // Quick Actions
+        quickActionTitle.text = "Quick Actions"
+        quickActionTitle.font = .systemFont(
+            ofSize: 20,
+            weight: .bold
+        )
+
+        quickActionsStack.axis = .horizontal
+        quickActionsStack.distribution = .fillEqually
+        quickActionsStack.spacing = 12
+
+        let actions = [
+            ("checkmark.circle.fill", "Tasks"),
+            ("calendar", "Calendar"),
+            ("chart.bar.fill", "Stats"),
+            ("gearshape.fill", "Settings")
+        ]
+
+        for action in actions {
+            quickActionsStack.addArrangedSubview(
+                createAction(icon: action.0, title: action.1)
+            )
+        }
+
+        // Today's Tasks
+        tasksTitle.text = "Today's Tasks"
+        tasksTitle.font = .systemFont(ofSize: 20, weight: .bold)
+
+        seeAllButton.setTitle("See all →", for: .normal)
+        seeAllButton.setTitleColor(.systemBlue, for: .normal)
+
+        seeAllButton.addTarget(
+            self,
+            action: #selector(seeAllTapped),
+            for: .touchUpInside
+        )
+
+        tasksStack.axis = .vertical
+        tasksStack.spacing = 12
+
+        tasksStack.addArrangedSubview(
+            createTask(title: "Learn Swift", time: "10:00 AM")
+        )
+
+        tasksStack.addArrangedSubview(
+            createTask(title: "Build an iOS app", time: "12:00 PM")
+        )
+
+        tasksStack.addArrangedSubview(
+            createTask(title: "Practice UIKit", time: "3:00 PM")
+        )
+
+        // Bottom Navigation
+        bottomBar.axis = .horizontal
+        bottomBar.distribution = .fillEqually
+        bottomBar.backgroundColor = .systemBackground
+
+        let tabs = [
+            ("house.fill", "Home"),
+            ("calendar", "Calendar"),
+            ("chart.bar", "Stats"),
+            ("person", "Profile")
+        ]
+
+        for tab in tabs {
+            bottomBar.addArrangedSubview(
+                createTab(icon: tab.0, title: tab.1)
+            )
+        }
+
+        // Add Views to Screen
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+
+        // Add content to Scroll View
+        [
+            greetingLabel,
+            nameLabel,
+            searchField,
+            promoCard,
+            quickActionTitle,
+            quickActionsStack,
+            tasksTitle,
+            seeAllButton,
+            tasksStack
+        ].forEach {
+            contentView.addSubview($0)
+        }
+
+        // Add elements inside Promo Card
+        promoCard.addSubview(promoTitle)
+        promoCard.addSubview(promoSubtitle)
+        promoCard.addSubview(promoButton)
+        promoCard.addSubview(crownImage)
+
+        view.addSubview(bottomBar)
+    }
+
+    // MARK: - Layout Using SnapKit
+
+    private func setupLayout() {
+
+        // Scroll View
+        scrollView.snp.makeConstraints { make in
+            make.top.left.right.equalTo(view.safeAreaLayoutGuide)
+            make.bottom.equalTo(bottomBar.snp.top)
+        }
+
+        contentView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+            make.width.equalToSuperview()
+        }
+
+        // Greeting
+        greetingLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(20)
+            make.left.equalToSuperview().offset(24)
+        }
+
+        nameLabel.snp.makeConstraints { make in
+            make.top.equalTo(greetingLabel.snp.bottom).offset(4)
+            make.left.equalTo(greetingLabel)
+        }
+
+        // Search
+        searchField.snp.makeConstraints { make in
+            make.top.equalTo(nameLabel.snp.bottom).offset(24)
+            make.left.right.equalToSuperview().inset(24)
+            make.height.equalTo(50)
+        }
+
+        // Promo Card
+        promoCard.snp.makeConstraints { make in
+            make.top.equalTo(searchField.snp.bottom).offset(20)
+            make.left.right.equalToSuperview().inset(24)
+            make.height.equalTo(160)
+        }
+
+        promoTitle.snp.makeConstraints { make in
+            make.top.left.equalToSuperview().inset(20)
+        }
+
+        promoSubtitle.snp.makeConstraints { make in
+            make.top.equalTo(promoTitle.snp.bottom).offset(8)
+            make.left.equalTo(promoTitle)
+        }
+
+        promoButton.snp.makeConstraints { make in
+            make.left.equalToSuperview().offset(20)
+            make.bottom.equalToSuperview().offset(-20)
+            make.width.equalTo(130)
+            make.height.equalTo(38)
+        }
+
+        crownImage.snp.makeConstraints { make in
+            make.right.equalToSuperview().offset(-20)
+            make.centerY.equalToSuperview()
+            make.width.height.equalTo(65)
+        }
+
+        // Quick Actions
+        quickActionTitle.snp.makeConstraints { make in
+            make.top.equalTo(promoCard.snp.bottom).offset(28)
+            make.left.equalToSuperview().offset(24)
+        }
+
+        quickActionsStack.snp.makeConstraints { make in
+            make.top.equalTo(quickActionTitle.snp.bottom).offset(16)
+            make.left.right.equalToSuperview().inset(24)
+            make.height.equalTo(95)
+        }
+
+        // Tasks
+        tasksTitle.snp.makeConstraints { make in
+            make.top.equalTo(quickActionsStack.snp.bottom).offset(28)
+            make.left.equalToSuperview().offset(24)
+        }
+
+        seeAllButton.snp.makeConstraints { make in
+            make.centerY.equalTo(tasksTitle)
+            make.right.equalToSuperview().offset(-24)
+        }
+
+        tasksStack.snp.makeConstraints { make in
+            make.top.equalTo(tasksTitle.snp.bottom).offset(16)
+            make.left.right.equalToSuperview().inset(24)
+            make.bottom.equalToSuperview().offset(-24)
+        }
+
+        // Bottom Bar
+        bottomBar.snp.makeConstraints { make in
+            make.left.right.equalToSuperview()
+            make.bottom.equalTo(view.safeAreaLayoutGuide)
+            make.height.equalTo(65)
+        }
+    }
+
+    // MARK: - Quick Action Builder
+
+    private func createAction(
+        icon: String,
+        title: String
+    ) -> UIView {
+
+        let container = UIView()
+
+        let iconView = UIImageView()
+        iconView.image = UIImage(systemName: icon)
+        iconView.tintColor = .systemBlue
+        iconView.backgroundColor = .systemBlue.withAlphaComponent(0.1)
+        iconView.layer.cornerRadius = 20
+        iconView.contentMode = .center
+        iconView.clipsToBounds = true
+
+        let label = UILabel()
+        label.text = title
+        label.font = .systemFont(ofSize: 12)
+        label.textAlignment = .center
+
+        container.addSubview(iconView)
+        container.addSubview(label)
+
+        iconView.snp.makeConstraints { make in
+            make.top.centerX.equalToSuperview()
+            make.width.height.equalTo(55)
+        }
+
+        label.snp.makeConstraints { make in
+            make.top.equalTo(iconView.snp.bottom).offset(8)
+            make.centerX.equalToSuperview()
+        }
+
+        return container
+    }
+
+    // MARK: - Task Builder
+
+    private func createTask(
+        title: String,
+        time: String
+    ) -> UIView {
+
+        let card = UIView()
+        card.backgroundColor = .secondarySystemBackground
+        card.layer.cornerRadius = 14
+
+        let checkButton = UIButton(type: .system)
+        checkButton.setImage(
+            UIImage(systemName: "circle"),
+            for: .normal
+        )
+        checkButton.tintColor = .systemBlue
+
+        checkButton.addTarget(
+            self,
+            action: #selector(taskButtonTapped(_:)),
+            for: .touchUpInside
+        )
+
+        let titleLabel = UILabel()
+        titleLabel.text = title
+        titleLabel.font = .systemFont(
+            ofSize: 15,
+            weight: .medium
+        )
+
+        let timeLabel = UILabel()
+        timeLabel.text = time
+        timeLabel.font = .systemFont(ofSize: 12)
+        timeLabel.textColor = .secondaryLabel
+
+        let arrow = UIImageView(
+            image: UIImage(systemName: "chevron.right")
+        )
+        arrow.tintColor = .secondaryLabel
+
+        card.addSubview(checkButton)
+        card.addSubview(titleLabel)
+        card.addSubview(timeLabel)
+        card.addSubview(arrow)
+
+        checkButton.snp.makeConstraints { make in
+            make.left.equalToSuperview().offset(16)
+            make.centerY.equalToSuperview()
+            make.width.height.equalTo(25)
+        }
+
+        titleLabel.snp.makeConstraints { make in
+            make.left.equalTo(checkButton.snp.right).offset(12)
+            make.top.equalToSuperview().offset(14)
+            make.right.lessThanOrEqualTo(arrow.snp.left).offset(-8)
+        }
+
+        timeLabel.snp.makeConstraints { make in
+            make.left.equalTo(titleLabel)
+            make.top.equalTo(titleLabel.snp.bottom).offset(4)
+            make.bottom.lessThanOrEqualToSuperview().offset(-8)
+        }
+
+        arrow.snp.makeConstraints { make in
+            make.right.equalToSuperview().offset(-16)
+            make.centerY.equalToSuperview()
+        }
+
+        card.snp.makeConstraints { make in
+            make.height.equalTo(70)
+        }
+
+        return card
+    }
+
+    // MARK: - Bottom Tab Builder
+
+    private func createTab(
+        icon: String,
+        title: String
+    ) -> UIView {
+
+        let container = UIView()
+
+        let imageView = UIImageView(
+            image: UIImage(systemName: icon)
+        )
+
+        imageView.tintColor = title == "Home"
+            ? .systemBlue : .secondaryLabel
+
+        imageView.contentMode = .scaleAspectFit
+
+        let label = UILabel()
+        label.text = title
+        label.font = .systemFont(ofSize: 11)
+        label.textAlignment = .center
+
+        label.textColor = title == "Home"
+            ? .systemBlue : .secondaryLabel
+
+        container.addSubview(imageView)
+        container.addSubview(label)
+
+        imageView.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(8)
+            make.centerX.equalToSuperview()
+            make.width.height.equalTo(22)
+        }
+
+        label.snp.makeConstraints { make in
+            make.top.equalTo(imageView.snp.bottom).offset(5)
+            make.centerX.equalToSuperview()
+        }
+
+        return container
+    }
+
+    // MARK: - Button Actions
+
+    @objc private func promoButtonTapped() {
+        print("Explore Pro tapped")
+    }
+
+    @objc private func seeAllTapped() {
+        print("See All tapped")
+    }
+
+    @objc private func taskButtonTapped(_ sender: UIButton) {
+
+        let isCompleted = sender.currentImage ==
+            UIImage(systemName: "checkmark.circle.fill")
+
+        let image = isCompleted
+            ? "circle"
+            : "checkmark.circle.fill"
+
+        sender.setImage(
+            UIImage(systemName: image),
+            for: .normal
+        )
+    }
+}
