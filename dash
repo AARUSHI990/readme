@@ -1,0 +1,521 @@
+import UIKit
+
+class DashboardViewController: UIViewController {
+
+    // MARK: - UI Elements
+
+    private let greetingLabel = UILabel()
+    private let nameLabel = UILabel()
+    private let searchField = UITextField()
+
+    private let promoCard = UIView()
+    private let promoTitle = UILabel()
+    private let promoSubtitle = UILabel()
+    private let promoButton = UIButton(type: .system)
+    private let crownImage = UIImageView()
+
+    private let quickActionTitle = UILabel()
+    private let quickActionsStack = UIStackView()
+
+    private let tasksTitle = UILabel()
+    private let seeAllButton = UIButton(type: .system)
+    private let tasksStack = UIStackView()
+
+    private let scrollView = UIScrollView()
+    private let contentView = UIView()
+
+    private let bottomBar = UIStackView()
+
+
+    // MARK: - View Lifecycle
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        view.backgroundColor = .systemBackground
+
+        setupUI()
+        setupLayout()
+    }
+
+
+    // MARK: - UI Setup
+
+    private func setupUI() {
+
+        // Greeting
+        greetingLabel.text = "Good morning,"
+        greetingLabel.font = .systemFont(ofSize: 16)
+        greetingLabel.textColor = .secondaryLabel
+
+        nameLabel.text = "Alex 👋"
+        nameLabel.font = .systemFont(ofSize: 30, weight: .bold)
+
+
+        // Search field
+        searchField.placeholder = "Search anything..."
+        searchField.backgroundColor = .secondarySystemBackground
+        searchField.layer.cornerRadius = 14
+        searchField.leftView = UIImageView(
+            image: UIImage(systemName: "magnifyingglass")
+        )
+        searchField.leftViewMode = .always
+
+
+        // Promo card
+        promoCard.backgroundColor = .systemBlue
+        promoCard.layer.cornerRadius = 20
+        promoCard.clipsToBounds = true
+
+        promoTitle.text = "Upgrade to Pro"
+        promoTitle.font = .systemFont(ofSize: 22, weight: .bold)
+        promoTitle.textColor = .white
+
+        promoSubtitle.text = "Unlock all premium features"
+        promoSubtitle.font = .systemFont(ofSize: 14)
+        promoSubtitle.textColor = .white
+
+        promoButton.setTitle("Explore now →", for: .normal)
+        promoButton.backgroundColor = .white
+        promoButton.setTitleColor(.systemBlue, for: .normal)
+        promoButton.layer.cornerRadius = 12
+
+        crownImage.image = UIImage(systemName: "crown.fill")
+        crownImage.tintColor = .systemYellow
+        crownImage.contentMode = .scaleAspectFit
+
+
+        // Quick actions
+        quickActionTitle.text = "Quick Actions"
+        quickActionTitle.font = .systemFont(ofSize: 20, weight: .bold)
+
+        quickActionsStack.axis = .horizontal
+        quickActionsStack.distribution = .fillEqually
+        quickActionsStack.spacing = 12
+
+        let actions = [
+            ("checkmark.circle.fill", "Tasks"),
+            ("calendar", "Calendar"),
+            ("chart.bar.fill", "Stats"),
+            ("gearshape.fill", "Settings")
+        ]
+
+        for action in actions {
+            quickActionsStack.addArrangedSubview(
+                createAction(icon: action.0, title: action.1)
+            )
+        }
+
+
+        // Tasks
+        tasksTitle.text = "Today's Tasks"
+        tasksTitle.font = .systemFont(ofSize: 20, weight: .bold)
+
+        seeAllButton.setTitle("See all →", for: .normal)
+
+        tasksStack.axis = .vertical
+        tasksStack.spacing = 12
+
+        tasksStack.addArrangedSubview(
+            createTask(title: "Learn Swift", time: "10:00 AM")
+        )
+
+        tasksStack.addArrangedSubview(
+            createTask(title: "Build an iOS app", time: "12:00 PM")
+        )
+
+        tasksStack.addArrangedSubview(
+            createTask(title: "Practice UIKit", time: "3:00 PM")
+        )
+
+
+        // Bottom navigation
+        bottomBar.axis = .horizontal
+        bottomBar.distribution = .fillEqually
+
+        let tabs = [
+            ("house.fill", "Home"),
+            ("calendar", "Calendar"),
+            ("chart.bar", "Stats"),
+            ("person", "Profile")
+        ]
+
+        for tab in tabs {
+            bottomBar.addArrangedSubview(
+                createTab(icon: tab.0, title: tab.1)
+            )
+        }
+
+
+        // Add views
+        view.addSubview(scrollView)
+        scrollView.addSubview(contentView)
+
+        contentView.addSubview(greetingLabel)
+        contentView.addSubview(nameLabel)
+        contentView.addSubview(searchField)
+
+        contentView.addSubview(promoCard)
+        promoCard.addSubview(promoTitle)
+        promoCard.addSubview(promoSubtitle)
+        promoCard.addSubview(promoButton)
+        promoCard.addSubview(crownImage)
+
+        contentView.addSubview(quickActionTitle)
+        contentView.addSubview(quickActionsStack)
+
+        contentView.addSubview(tasksTitle)
+        contentView.addSubview(seeAllButton)
+        contentView.addSubview(tasksStack)
+
+        view.addSubview(bottomBar)
+    }
+
+
+    // MARK: - Layout
+
+    private func setupLayout() {
+
+        // Disable autoresizing mask
+        let views = [
+            scrollView, contentView, greetingLabel,
+            nameLabel, searchField, promoCard,
+            promoTitle, promoSubtitle, promoButton,
+            crownImage, quickActionTitle,
+            quickActionsStack, tasksTitle,
+            seeAllButton, tasksStack, bottomBar
+        ]
+
+        views.forEach {
+            $0.translatesAutoresizingMaskIntoConstraints = false
+        }
+
+
+        // Scroll View
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(
+                equalTo: view.safeAreaLayoutGuide.topAnchor
+            ),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: bottomBar.topAnchor),
+
+            contentView.topAnchor.constraint(equalTo: scrollView.topAnchor),
+            contentView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor),
+            contentView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor),
+            contentView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor),
+            contentView.widthAnchor.constraint(equalTo: scrollView.widthAnchor)
+        ])
+
+
+        // Greeting
+        NSLayoutConstraint.activate([
+            greetingLabel.topAnchor.constraint(
+                equalTo: contentView.topAnchor,
+                constant: 20
+            ),
+            greetingLabel.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+
+            nameLabel.topAnchor.constraint(
+                equalTo: greetingLabel.bottomAnchor,
+                constant: 4
+            ),
+            nameLabel.leadingAnchor.constraint(equalTo: greetingLabel.leading)
+        ])
+
+
+        // Search
+        NSLayoutConstraint.activate([
+            searchField.topAnchor.constraint(
+                equalTo: nameLabel.bottomAnchor,
+                constant: 24
+            ),
+            searchField.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+            searchField.trailingAnchor.constraint(
+                equalTo: contentView.trailingAnchor,
+                constant: -24
+            ),
+            searchField.heightAnchor.constraint(equalToConstant: 50)
+        ])
+
+
+        // Promo Card
+        NSLayoutConstraint.activate([
+            promoCard.topAnchor.constraint(
+                equalTo: searchField.bottomAnchor,
+                constant: 20
+            ),
+            promoCard.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+            promoCard.trailingAnchor.constraint(
+                equalTo: contentView.trailingAnchor,
+                constant: -24
+            ),
+            promoCard.heightAnchor.constraint(equalToConstant: 160),
+
+            promoTitle.topAnchor.constraint(
+                equalTo: promoCard.topAnchor,
+                constant: 20
+            ),
+            promoTitle.leadingAnchor.constraint(
+                equalTo: promoCard.leadingAnchor,
+                constant: 20
+            ),
+
+            promoSubtitle.topAnchor.constraint(
+                equalTo: promoTitle.bottomAnchor,
+                constant: 8
+            ),
+            promoSubtitle.leadingAnchor.constraint(
+                equalTo: promoTitle.leadingAnchor
+            ),
+
+            promoButton.leadingAnchor.constraint(
+                equalTo: promoCard.leadingAnchor,
+                constant: 20
+            ),
+            promoButton.bottomAnchor.constraint(
+                equalTo: promoCard.bottomAnchor,
+                constant: -20
+            ),
+            promoButton.widthAnchor.constraint(equalToConstant: 130),
+            promoButton.heightAnchor.constraint(equalToConstant: 38),
+
+            crownImage.trailingAnchor.constraint(
+                equalTo: promoCard.trailingAnchor,
+                constant: -20
+            ),
+            crownImage.centerYAnchor.constraint(equalTo: promoCard.centerYAnchor),
+            crownImage.widthAnchor.constraint(equalToConstant: 65),
+            crownImage.heightAnchor.constraint(equalToConstant: 65)
+        ])
+
+
+        // Quick Actions
+        NSLayoutConstraint.activate([
+            quickActionTitle.topAnchor.constraint(
+                equalTo: promoCard.bottomAnchor,
+                constant: 28
+            ),
+            quickActionTitle.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+
+            quickActionsStack.topAnchor.constraint(
+                equalTo: quickActionTitle.bottomAnchor,
+                constant: 16
+            ),
+            quickActionsStack.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+            quickActionsStack.trailingAnchor.constraint(
+                equalTo: contentView.trailingAnchor,
+                constant: -24
+            ),
+            quickActionsStack.heightAnchor.constraint(equalToConstant: 95)
+        ])
+
+
+        // Tasks
+        NSLayoutConstraint.activate([
+            tasksTitle.topAnchor.constraint(
+                equalTo: quickActionsStack.bottomAnchor,
+                constant: 28
+            ),
+            tasksTitle.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+
+            seeAllButton.centerYAnchor.constraint(equalTo: tasksTitle.centerYAnchor),
+            seeAllButton.trailingAnchor.constraint(
+                equalTo: contentView.trailingAnchor,
+                constant: -24
+            ),
+
+            tasksStack.topAnchor.constraint(
+                equalTo: tasksTitle.bottomAnchor,
+                constant: 16
+            ),
+            tasksStack.leadingAnchor.constraint(
+                equalTo: contentView.leadingAnchor,
+                constant: 24
+            ),
+            tasksStack.trailingAnchor.constraint(
+                equalTo: contentView.trailingAnchor,
+                constant: -24
+            ),
+            tasksStack.bottomAnchor.constraint(
+                equalTo: contentView.bottomAnchor,
+                constant: -24
+            )
+        ])
+
+
+        // Bottom bar
+        NSLayoutConstraint.activate([
+            bottomBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            bottomBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            bottomBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            bottomBar.heightAnchor.constraint(equalToConstant: 75)
+        ])
+    }
+
+
+    // MARK: - Action Builder
+
+    private func createAction(icon: String, title: String) -> UIView {
+
+        let container = UIView()
+
+        let iconView = UIImageView()
+        iconView.image = UIImage(systemName: icon)
+        iconView.tintColor = .systemBlue
+        iconView.backgroundColor = .systemBlue.withAlphaComponent(0.1)
+        iconView.layer.cornerRadius = 20
+        iconView.contentMode = .center
+
+        let label = UILabel()
+        label.text = title
+        label.font = .systemFont(ofSize: 12)
+        label.textAlignment = .center
+
+        container.addSubview(iconView)
+        container.addSubview(label)
+
+        iconView.translatesAutoresizingMaskIntoConstraints = false
+        label.translatesAutoresizingMaskIntoConstraints = false
+
+        NSLayoutConstraint.activate([
+            iconView.topAnchor.constraint(equalTo: container.topAnchor),
+            iconView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            iconView.widthAnchor.constraint(equalToConstant: 55),
+            iconView.heightAnchor.constraint(equalToConstant: 55),
+
+            label.topAnchor.constraint(equalTo: iconView.bottomAnchor, constant: 8),
+            label.centerXAnchor.constraint(equalTo: container.centerXAnchor)
+        ])
+
+        return container
+    }
+
+
+    // MARK: - Task Builder
+
+    private func createTask(title: String, time: String) -> UIView {
+
+        let card = UIView()
+        card.backgroundColor = .secondarySystemBackground
+        card.layer.cornerRadius = 14
+
+        let checkButton = UIButton(type: .system)
+        checkButton.setImage(
+            UIImage(systemName: "circle"),
+            for: .normal
+        )
+
+        let titleLabel = UILabel()
+        titleLabel.text = title
+        titleLabel.font = .systemFont(ofSize: 15, weight: .medium)
+
+        let timeLabel = UILabel()
+        timeLabel.text = time
+        timeLabel.font = .systemFont(ofSize: 12)
+        timeLabel.textColor = .secondaryLabel
+
+        let arrow = UIImageView(image: UIImage(systemName: "chevron.right"))
+        arrow.tintColor = .secondaryLabel
+
+        card.addSubview(checkButton)
+        card.addSubview(titleLabel)
+        card.addSubview(timeLabel)
+        card.addSubview(arrow)
+
+        checkButton.translatesAutoresizingMaskIntoConstraints = false
+        titleLabel.translatesAutoresizingMaskIntoConstraints = false
+        timeLabel.translatesAutoresizingMaskIntoConstraints = false
+        arrow.translatesAutoresizingMaskIntoConstraints = false
+
+        NSLayoutConstraint.activate([
+            card.heightAnchor.constraint(equalToConstant: 70),
+
+            checkButton.leadingAnchor.constraint(
+                equalTo: card.leadingAnchor,
+                constant: 16
+            ),
+            checkButton.centerYAnchor.constraint(equalTo: card.centerYAnchor),
+
+            titleLabel.leadingAnchor.constraint(
+                equalTo: checkButton.trailingAnchor,
+                constant: 12
+            ),
+            titleLabel.topAnchor.constraint(
+                equalTo: card.topAnchor,
+                constant: 14
+            ),
+
+            timeLabel.leadingAnchor.constraint(equalTo: titleLabel.leading),
+            timeLabel.topAnchor.constraint(
+                equalTo: titleLabel.bottomAnchor,
+                constant: 4
+            ),
+
+            arrow.trailingAnchor.constraint(
+                equalTo: card.trailingAnchor,
+                constant: -16
+            ),
+            arrow.centerYAnchor.constraint(equalTo: card.centerYAnchor)
+        ])
+
+        return card
+    }
+
+
+    // MARK: - Tab Builder
+
+    private func createTab(icon: String, title: String) -> UIView {
+
+        let container = UIView()
+
+        let imageView = UIImageView(image: UIImage(systemName: icon))
+        imageView.tintColor = title == "Home" ? .systemBlue : .secondaryLabel
+        imageView.contentMode = .scaleAspectFit
+
+        let label = UILabel()
+        label.text = title
+        label.font = .systemFont(ofSize: 11)
+        label.textAlignment = .center
+        label.textColor = title == "Home" ? .systemBlue : .secondaryLabel
+
+        container.addSubview(imageView)
+        container.addSubview(label)
+
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        label.translatesAutoresizingMaskIntoConstraints = false
+
+        NSLayoutConstraint.activate([
+            imageView.topAnchor.constraint(
+                equalTo: container.topAnchor,
+                constant: 10
+            ),
+            imageView.centerXAnchor.constraint(equalTo: container.centerXAnchor),
+            imageView.widthAnchor.constraint(equalToConstant: 22),
+            imageView.heightAnchor.constraint(equalToConstant: 22),
+
+            label.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 5),
+            label.centerXAnchor.constraint(equalTo: container.centerXAnchor)
+        ])
+
+        return container
+    }
+}
