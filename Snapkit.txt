@@ -1,0 +1,2013 @@
+Snapkit
+1. What is SnapKit?
+Definition:
+
+SnapKit is a third-party, open-source Auto Layout DSL (Domain Specific Language) for iOS development. It provides a simple and readable way to create Auto Layout constraints programmatically using Swift.
+
+Explanation:
+
+Normally, we use Apple's NSLayoutConstraint API to define constraints. It can require more code. SnapKit simplifies this process by providing methods such as makeConstraints, updateConstraints, and remakeConstraints.
+
+Example:
+import UIKit
+import SnapKit
+
+class ViewController: UIViewController {
+
+    let redView = UIView()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        redView.backgroundColor = .red
+        view.addSubview(redView)
+
+        redView.snp.makeConstraints { make in
+            make.width.equalTo(100)
+            make.height.equalTo(100)
+            make.center.equalToSuperview()
+        }
+    }
+}
+
+
+Remember: SnapKit is a third-party library, not an Apple framework.
+
+2. Why do we use SnapKit?
+Definition:
+
+We use SnapKit to create and manage Auto Layout constraints programmatically with less boilerplate code and more readable syntax.
+
+Main advantages:
+1. Less boilerplate code: Reduces the amount of code required to define constraints.
+2. Readable syntax: Makes constraints easier to understand.
+3. Easy constraint management: Provides methods to create, update, and remake constraints.
+4. Responsive UI: Helps create layouts that adjust to different screen sizes.
+5. Programmatic UI: Useful when building interfaces without Storyboards.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.equalToSuperview().offset(20)
+    make.trailing.equalToSuperview().offset(-20)
+    make.height.equalTo(100)
+}
+
+
+This positions the view 20 points from the top, leading, and trailing edges of its superview and gives it a height of 100 points.
+
+Remember: SnapKit makes writing and managing Auto Layout constraints easier.
+
+3. What is Auto Layout?
+Definition:
+
+Auto Layout is Apple's layout system used to define the position and size of UI elements using constraints.
+
+It helps create responsive user interfaces that automatically adjust to different screen sizes, orientations, and devices.
+
+Why do we use Auto Layout?
+- To support different iPhone and iPad screen sizes.
+- To maintain consistent spacing between UI elements.
+- To position views relative to other views.
+- To create responsive user interfaces.
+Example using SnapKit:
+button.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+    make.width.equalTo(200)
+    make.height.equalTo(50)
+}
+
+
+Here:
+- center positions the button at the center.
+- width sets the button width to 200 points.
+- height sets the button height to 50 points.
+Remember: Auto Layout is Apple's layout system. SnapKit is a library that makes creating Auto Layout constraints easier.
+
+4. SnapKit vs NSLayoutConstraint
+Both SnapKit and NSLayoutConstraint are used to create Auto Layout constraints in iOS.
+SnapKit	NSLayoutConstraint
+Third-party library	Apple's native API
+Simple and readable syntax	More verbose syntax
+Less boilerplate code	More boilerplate code
+Uses snp.makeConstraints	Uses constraint APIs
+Uses a closure-based DSL	Uses native constraint creation APIs
+
+Example using SnapKit:
+view.addSubview(myView)
+
+myView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+    make.width.equalTo(100)
+    make.height.equalTo(100)
+}
+
+
+Example using NSLayoutConstraint:
+view.addSubview(myView)
+
+myView.translatesAutoresizingMaskIntoConstraints = false
+
+NSLayoutConstraint.activate([
+    myView.centerXAnchor.constraint(
+        equalTo: view.centerXAnchor
+    ),
+    myView.centerYAnchor.constraint(
+        equalTo: view.centerYAnchor
+    ),
+    myView.widthAnchor.constraint(equalToConstant: 100),
+    myView.heightAnchor.constraint(equalToConstant: 100)
+])
+
+
+Remember: SnapKit provides a convenient syntax over Apple's Auto Layout APIs. Both ultimately use the Auto Layout system.
+
+5. How to install SnapKit using Swift Package Manager?
+Definition:
+
+Swift Package Manager (SPM) is Apple's dependency management tool used to add and manage external libraries in Swift projects.
+
+Installation steps:
+1. Open your project in Xcode.
+2. Select File → Add Package Dependencies.
+3. Enter the SnapKit GitHub repository URL.
+   
+   https://github.com/SnapKit/SnapKit
+4. Select the required version.
+5. Click Add Package.
+6. Select your app target and add the package.
+
+
+
+
+
+
+
+
+leonardodiaz.medium.com
+
+
+CocoaPods installation (the alternative you have used):
+
+Open your Podfile and add:
+pod 'SnapKit'
+
+
+Then execute:
+pod install
+
+
+Open the .xcworkspace file in Xcode.
+
+Difference:
+- SPM → Add Package Dependencies through Xcode.
+- CocoaPods → Add dependency in Podfile and run pod install.
+
+6. How to import SnapKit?
+Definition:
+
+After installing SnapKit, we import the SnapKit module into our Swift file to access its APIs.
+
+Syntax:
+import SnapKit
+
+
+Example:
+import UIKit
+import SnapKit
+
+class ViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+    }
+}
+
+
+Remember: Without importing the module into a file, you cannot directly use SnapKit's APIs in that file.
+
+7. What is the meaning of the snp property?
+Definition:
+
+snp is a property provided by SnapKit through extensions on UIKit views. It acts as an entry point to access SnapKit's constraint-making APIs.
+
+In simple words, snp allows us to access SnapKit functionality on a UIView.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+}
+
+
+Let's understand each part:
+Code	Meaning
+myView	The UIView
+snp	Accesses SnapKit functionality
+makeConstraints	Creates constraints
+make.center	Specifies center positioning
+equalToSuperview()	Matches the superview's center
+
+Remember: snp is not itself a constraint. It provides access to SnapKit's constraint APIs.
+
+8. How to create constraints programmatically?
+Definition:
+
+Programmatic constraints are Auto Layout constraints created through Swift code instead of using Storyboards or Interface Builder.
+
+In SnapKit, we create constraints using the snp.makeConstraints method.
+
+Example:
+import UIKit
+import SnapKit
+
+class ViewController: UIViewController {
+
+    let myView = UIView()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        myView.backgroundColor = .blue
+        view.addSubview(myView)
+
+        myView.snp.makeConstraints { make in
+
+            make.top.equalToSuperview().offset(20)
+
+            make.leading.equalToSuperview().offset(20)
+
+            make.trailing.equalToSuperview().offset(-20)
+
+            make.height.equalTo(100)
+        }
+    }
+}
+
+
+Explanation:
+- make.top → Defines the top constraint.
+- make.leading → Defines the leading constraint.
+- make.trailing → Defines the trailing constraint.
+- make.height → Defines the height constraint.
+- equalToSuperview() → Relates the constraint to the superview.
+- offset(20) → Adds 20 points of spacing.
+Remember: Always add the subview to its parent before creating constraints relative to that parent.
+
+Important SnapKit methods to remember
+These are especially useful for practical iOS development and interviews.
+1. makeConstraints()
+Creates new constraints.
+myView.snp.makeConstraints { make in
+    make.width.equalTo(100)
+    make.height.equalTo(100)
+}
+
+
+2. updateConstraints()
+Updates existing constraints without recreating them.
+myView.snp.updateConstraints { make in
+    make.width.equalTo(200)
+}
+
+
+Use this when the corresponding constraint already exists.
+3. remakeConstraints()
+Removes the constraints previously created through SnapKit for that view and creates new ones.
+myView.snp.remakeConstraints { make in
+    make.width.equalTo(200)
+    make.height.equalTo(150)
+    make.center.equalToSuperview()
+}
+
+
+Difference between the three methods
+Method	Purpose
+makeConstraints	Create constraints
+updateConstraints	Update existing constraints
+remakeConstraints	Remove and recreate SnapKit constraints
+
+
+
+1. makeConstraints
+Definition: Used to create new Auto Layout constraints for a view.
+myView.snp.makeConstraints { make in
+    make.width.equalTo(200)
+    make.height.equalTo(100)
+}
+
+
+This sets the view's width to 200 points and height to 100 points.
+2. updateConstraints
+Definition: Used to update existing matching SnapKit constraints without removing and recreating them.
+myView.snp.updateConstraints { make in
+    make.width.equalTo(300)
+}
+
+
+This updates the existing width constraint to 300 points. A matching constraint must already exist.
+3. remakeConstraints
+Definition: Removes the existing SnapKit constraints created for that view and creates a new set of constraints.
+myView.snp.remakeConstraints { make in
+    make.width.equalTo(200)
+    make.height.equalTo(150)
+    make.center.equalToSuperview()
+}
+
+
+This replaces the view's previous SnapKit constraints with the new ones.
+4. edges.equalToSuperview()
+Definition: Makes all four edges (top, bottom, leading, trailing) equal to the superview's edges.
+myView.snp.makeConstraints { make in
+    make.edges.equalToSuperview()
+}
+
+
+This makes the view fill its superview.
+
+With spacing:
+myView.snp.makeConstraints { make in
+    make.edges.equalToSuperview().inset(20)
+}
+
+
+This leaves 20 points of space on all four sides.
+5. center.equalToSuperview()
+Definition: Positions a view at the center of its superview, both horizontally and vertically.
+myView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+}
+
+
+This places the view in the exact center of its superview.
+6. width.equalTo()
+Definition: Sets the width of a view to a constant value or another view's width.
+myView.snp.makeConstraints { make in
+    make.width.equalTo(200)
+}
+
+
+This sets the width to 200 points.
+
+To match another view:
+make.width.equalTo(otherView)
+
+
+7. height.equalTo()
+Definition: Sets the height of a view to a constant value or another view's height.
+myView.snp.makeConstraints { make in
+    make.height.equalTo(100)
+}
+
+
+This sets the height to 100 points.
+8. size.equalTo()
+Definition: Sets both width and height together.
+myView.snp.makeConstraints { make in
+    make.size.equalTo(CGSize(width: 200, height: 100))
+}
+
+
+This sets:
+- Width = 200 points
+- Height = 100 points
+You can also write:
+make.size.equalTo(100)
+
+
+This sets both width and height to 100 points.
+9. leading.equalTo()
+Definition: Sets the leading edge position relative to the superview or another view.
+myView.snp.makeConstraints { make in
+    make.leading.equalToSuperview().offset(20)
+}
+
+
+This positions the view 20 points from the superview's leading edge.
+10. trailing.equalTo()
+Definition: Sets the trailing edge position relative to the superview or another view.
+myView.snp.makeConstraints { make in
+    make.trailing.equalToSuperview().offset(-20)
+}
+
+
+This positions the view 20 points from the superview's trailing edge.
+
+What is offset() in SnapKit?
+Definition: offset() is used to add spacing or adjust the position of a constraint by a specified number of points.
+
+Think of it as adjusting the distance between two views or edges.
+Examples
+1. Leading with positive offset
+make.leading.equalToSuperview().offset(20)
+
+
+20 points from the leading edge
+
+2. Trailing with negative offset
+make.trailing.equalToSuperview().offset(-20)
+
+
+20 points from the trailing edge
+
+3. Top with positive offset
+make.top.equalToSuperview().offset(20)
+
+
+20 points below the superview's top edge.
+
+4. Bottom with negative offset
+make.bottom.equalToSuperview().offset(-20)
+
+
+20 points above the superview's bottom edge.
+
+5. Width with offset
+make.width.equalTo(otherView).offset(20)
+
+
+
+1. What is constraint priority?
+Definition: Priority determines how important a constraint is when Auto Layout resolves conflicting constraints.
+
+Example:
+make.width.equalTo(200).priority(750)
+
+
+Here, priority is 750.
+2. What is the default priority in SnapKit?
+Definition: The default priority for a required constraint is 1000.
+
+Example:
+make.width.equalTo(200)
+
+
+This constraint has priority 1000 by default.
+3. What is .required priority?
+Definition: It represents the highest priority, 1000. The constraint must be satisfied unless the layout system encounters an unsatisfiable conflict.
+
+Example:
+make.width.equalTo(200).priority(.required)
+
+
+4. What is .high priority?
+Definition: It represents priority 750. The constraint is important but can be broken if necessary.
+
+Example:
+make.width.equalTo(200).priority(.high)
+
+
+5. What is .low priority?
+Definition: It represents priority 250. The constraint is less important and can be broken more easily.
+
+Example:
+make.width.equalTo(200).priority(.low)
+
+
+6. How do you set a custom priority?
+Definition: You can provide a numeric priority between 1 and 1000.
+
+Example:
+make.height.equalTo(100).priority(800)
+
+
+7. What happens when two constraints conflict?
+Definition: Auto Layout tries to satisfy higher-priority constraints first. A lower-priority constraint may be broken.
+
+Example:
+make.width.equalTo(200).priority(1000)
+make.width.equalTo(300).priority(750)
+
+
+The width will be 200 because that constraint has higher priority.
+8. What is a constraint conflict?
+Definition: A constraint conflict occurs when two or more constraints cannot be satisfied at the same time.
+
+Example:
+make.width.equalTo(100)
+make.width.equalTo(200)
+
+
+Both constraints are required by default, so they conflict.
+9. How do you avoid constraint conflicts?
+Definition: Use appropriate priorities and make sure your constraints are logically compatible.
+
+Example:
+make.width.equalTo(200).priority(.high)
+make.width.lessThanOrEqualTo(300)
+
+
+1. What is equalToSuperview()?
+Definition: Used to set a view's constraint attributes equal to the corresponding attributes of its superview.
+myView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+}
+
+
+This places the view at the center of its superview.
+2. How to add constraints to a superview?
+Definition: Use equalToSuperview() inside snp.makeConstraints to create constraints relative to the parent view.
+myView.snp.makeConstraints { make in
+    make.edges.equalToSuperview().inset(20)
+}
+
+
+This leaves 20 points of spacing from all four edges.
+3. How to use safeAreaLayoutGuide with SnapKit?
+Definition: Use safeAreaLayoutGuide to position views within the safe area, avoiding areas covered by the status bar, notch, and home indicator.
+myView.snp.makeConstraints { make in
+    make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
+    make.leading.trailing.equalTo(view.safeAreaLayoutGuide)
+}
+
+
+4. How to set top and bottom safe area constraints?
+Definition: Use safeAreaLayoutGuide.snp.top and .bottom to position a view within the safe area's top and bottom boundaries.
+myView.snp.makeConstraints { make in
+    make.top.equalTo(view.safeAreaLayoutGuide.snp.top)
+    make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom)
+}
+
+
+5. How to handle different screen sizes using SnapKit?
+Definition: Use Auto Layout constraints instead of fixed positions to make the UI adapt to different screen sizes.
+myView.snp.makeConstraints { make in
+    make.leading.trailing.equalToSuperview().inset(20)
+    make.centerY.equalToSuperview()
+    make.height.equalTo(100)
+}
+
+
+The view maintains 20 points of horizontal spacing and adapts its width to the available space.
+6. How to create a full-screen layout using SnapKit?
+Definition: Use edges.equalToSuperview() to make a view occupy the entire area of its superview.
+myView.snp.makeConstraints { make in
+    make.edges.equalToSuperview()
+}
+
+
+This makes the view fill its superview completely.
+
+
+
+1. How to use multipliedBy()?
+Definition: Used to multiply a constraint value by a number to create proportional dimensions.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.width.equalToSuperview().multipliedBy(0.5)
+}
+
+
+This makes the view half the width of its superview.
+2. How to use dividedBy()?
+Definition: Used to divide a constraint value by a specified number.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.width.equalToSuperview().dividedBy(2)
+}
+
+
+This makes the view half the width of its superview.
+3. How to use lessThanOrEqualTo()?
+Definition: Used to set the maximum value of a constraint.
+
+Example:
+make.width.lessThanOrEqualTo(300)
+
+
+The width cannot exceed 300 points.
+4. How to use greaterThanOrEqualTo()?
+Definition: Used to set the minimum value of a constraint.
+
+Example:
+make.width.greaterThanOrEqualTo(100)
+
+
+The width cannot be less than 100 points.
+5. How to set priority?
+Definition: We use .priority() to specify how important a constraint is when Auto Layout handles conflicts.
+
+Example:
+make.width.equalTo(200).priority(750)
+
+
+Here, the constraint priority is 750.
+6. How to set low and high priority?
+Definition: We pass .low or .high as an argument to .priority().
+- .low = 250
+- .high = 750
+Example:
+make.width.equalTo(100).priority(.low)
+make.height.equalTo(200).priority(.high)
+
+
+7. How does priority affect constraints? (Extra question)
+Definition: When two constraints conflict, Auto Layout tries to satisfy the constraint with higher priority first. A lower-priority constraint may be broken.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.width.equalTo(200).priority(.high)
+    make.width.equalTo(100).priority(.low)
+}
+
+
+Result: The width will be 200 points because the higher-priority constraint wins.
+
+Remember:
+- High priority = More important.
+- Low priority = Less important.
+- Required = Must be satisfied unless the layout is unsatisfiable.
+8. How to set equal constraints between multiple views?
+Definition: We use equalTo() with another view's corresponding attribute to make their dimensions equal.
+
+Example:
+make.width.equalTo(view2.snp.width)
+
+
+This makes both views have equal widths.
+
+9. How to create proportional layouts?
+Definition: We use multipliedBy() or dividedBy() to set a view's dimensions relative to its superview or another view.
+
+Example:
+make.width.equalToSuperview().multipliedBy(0.5)
+
+
+This makes the view half the width of its superview.
+10. How to align views using edges?
+Definition: We use edges to align all four edges: top, bottom, leading, and trailing.
+
+Example:
+make.edges.equalTo(view2)
+
+
+This aligns all four edges of view1 with view2.
+
+1. How to create vertical layouts using SnapKit?
+Definition: A vertical layout means arranging multiple views one below another.
+
+We use:
+- top – Positions a view from the top.
+- bottom – Refers to the bottom edge of another view.
+- offset() – Adds spacing between views.
+- centerX – Aligns views horizontally in the center.
+Example:
+let view1 = UIView()
+let view2 = UIView()
+let view3 = UIView()
+
+view.addSubview(view1)
+view.addSubview(view2)
+view.addSubview(view3)
+
+view1.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.centerX.equalToSuperview()
+    make.width.height.equalTo(100)
+}
+
+view2.snp.makeConstraints { make in
+    make.top.equalTo(view1.snp.bottom).offset(10)
+    make.centerX.equalToSuperview()
+    make.width.height.equalTo(100)
+}
+
+view3.snp.makeConstraints { make in
+    make.top.equalTo(view2.snp.bottom).offset(10)
+    make.centerX.equalToSuperview()
+    make.width.height.equalTo(100)
+}
+
+
+Explanation:
+1. First, we create three views.
+2. view1 is positioned 20 points from the top.
+3. view2 is positioned below view1, with 10 points of spacing.
+4. view3 is positioned below view2, with 10 points of spacing.
+5. All three views are horizontally centered.
+VERTICAL LAYOUT
+View 1
+
+10 pt spacingView 2
+
+10 pt spacingView 3
+
+
+Interview answer:
+
+"We create the first view using top and centerX constraints. Then we position the second view by making its top equal to the bottom of the first view, with an offset for spacing. We repeat this process to arrange multiple views vertically."
+
+2. How to create horizontal layouts using SnapKit?
+Definition: A horizontal layout means arranging multiple views side by side.
+
+We use:
+- leading – Leading edge of a view.
+- trailing – Trailing edge of a view.
+- offset() – Creates spacing between views.
+- centerY – Aligns views vertically.
+Example:
+let view1 = UIView()
+let view2 = UIView()
+let view3 = UIView()
+
+view.addSubview(view1)
+view.addSubview(view2)
+view.addSubview(view3)
+
+view1.snp.makeConstraints { make in
+    make.leading.equalToSuperview().offset(20)
+    make.centerY.equalToSuperview()
+    make.width.height.equalTo(80)
+}
+
+view2.snp.makeConstraints { make in
+    make.leading.equalTo(view1.snp.trailing).offset(10)
+    make.centerY.equalToSuperview()
+    make.width.height.equalTo(80)
+}
+
+view3.snp.makeConstraints { make in
+    make.leading.equalTo(view2.snp.trailing).offset(10)
+    make.centerY.equalToSuperview()
+    make.width.height.equalTo(80)
+}
+
+
+Explanation:
+1. view1 starts 20 points from the leading edge.
+2. view2 starts 10 points after the trailing edge of view1.
+3. view3 starts 10 points after the trailing edge of view2.
+4. All three views are vertically centered.
+HORIZONTAL LAYOUT
+View 1
+
+View 2
+
+View 3
+
+
+10 pt spacing between views
+Interview answer:
+
+"We create the first view using leading and centerY constraints. Then we position the second view by making its leading edge equal to the trailing edge of the first view, with an offset for spacing. We repeat this process for the remaining views."
+
+Remember:
+- Vertical layout → Top to bottom.
+- Horizontal layout → Leading to trailing.
+
+3. How to create a login screen using SnapKit?
+Definition: A login screen contains UI elements such as a title, email field, password field, and login button. We arrange these elements using SnapKit constraints.
+
+Example:
+let titleLabel = UILabel()
+let emailTextField = UITextField()
+let passwordTextField = UITextField()
+let loginButton = UIButton()
+
+view.addSubview(titleLabel)
+view.addSubview(emailTextField)
+view.addSubview(passwordTextField)
+view.addSubview(loginButton)
+
+// Title constraints
+titleLabel.snp.makeConstraints { make in
+    make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(40)
+    make.centerX.equalToSuperview()
+}
+
+// Email constraints
+emailTextField.snp.makeConstraints { make in
+    make.top.equalTo(titleLabel.snp.bottom).offset(30)
+    make.leading.trailing.equalToSuperview().inset(20)
+    make.height.equalTo(50)
+}
+
+// Password constraints
+passwordTextField.snp.makeConstraints { make in
+    make.top.equalTo(emailTextField.snp.bottom).offset(15)
+    make.leading.trailing.equalTo(emailTextField)
+    make.height.equalTo(50)
+}
+
+// Login button constraints
+loginButton.snp.makeConstraints { make in
+    make.top.equalTo(passwordTextField.snp.bottom).offset(25)
+    make.leading.trailing.equalTo(emailTextField)
+    make.height.equalTo(50)
+}
+
+
+Explanation:
+1. Create all the required UI elements.
+2. Add them to the main view.
+3. Position the title at the top.
+4. Place the email field below the title.
+5. Place the password field below the email field.
+6. Place the login button below the password field.
+7. Use matching leading and trailing constraints to maintain the same width.
+Important concept:
+make.leading.trailing.equalTo(emailTextField)
+
+
+This means the password field or login button will have the same leading and trailing edges as the email field.
+
+So, all three elements have the same width and alignment.
+
+Interview answer:
+
+"To create a login screen using SnapKit, we first create UI elements such as a title, email field, password field, and login button. Then we define constraints for each element and position them one below another with proper spacing and alignment."
+
+4. How to create a form using SnapKit?
+Definition: A form contains multiple input fields, such as name, email, password, phone number, and a submit button.
+
+We use SnapKit to arrange these fields vertically and maintain consistent spacing.
+
+Example:
+let nameField = UITextField()
+let emailField = UITextField()
+let phoneField = UITextField()
+let submitButton = UIButton()
+
+view.addSubview(nameField)
+view.addSubview(emailField)
+view.addSubview(phoneField)
+view.addSubview(submitButton)
+
+// Name field
+nameField.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.trailing.equalToSuperview().inset(20)
+    make.height.equalTo(50)
+}
+
+// Email field
+emailField.snp.makeConstraints { make in
+    make.top.equalTo(nameField.snp.bottom).offset(15)
+    make.leading.trailing.equalTo(nameField)
+    make.height.equalTo(50)
+}
+
+// Phone field
+phoneField.snp.makeConstraints { make in
+    make.top.equalTo(emailField.snp.bottom).offset(15)
+    make.leading.trailing.equalTo(nameField)
+    make.height.equalTo(50)
+}
+
+// Submit button
+submitButton.snp.makeConstraints { make in
+    make.top.equalTo(phoneField.snp.bottom).offset(20)
+    make.leading.trailing.equalTo(nameField)
+    make.height.equalTo(50)
+}
+
+
+Explanation:
+- First, create all the required input fields.
+- Add them to the main view.
+- Position the name field at the top.
+- Place the email field below the name field.
+- Place the phone field below the email field.
+- Place the submit button below the phone field.
+- Use matching leading and trailing constraints to maintain the same width.
+Interview answer:
+
+"To create a form using SnapKit, we first create the required input fields, such as name, email, and phone number. Then we define constraints for each field and align them one by one, usually in a vertical layout with proper spacing."
+
+5. How to create a custom UITableViewCell using SnapKit?
+Definition: A UITableViewCell represents one individual row inside a table view.
+
+First understand the difference:
+- UITableView → The complete list of items.
+- UITableViewCell → One individual row inside the list.
+For example, in a contacts app, the complete contacts list is the UITableView, and each individual contact row is a UITableViewCell.
+
+
+
+
+
+
+
+
+stackoverflow.com
+
+
+Example:
+class MyCell: UITableViewCell {
+
+    let titleLabel = UILabel()
+    let subtitleLabel = UILabel()
+
+    override init(style: UITableViewCell.CellStyle,
+                  reuseIdentifier: String?) {
+
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+
+        contentView.addSubview(titleLabel)
+        contentView.addSubview(subtitleLabel)
+
+        titleLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(10)
+            make.leading.equalToSuperview().offset(15)
+        }
+
+        subtitleLabel.snp.makeConstraints { make in
+            make.top.equalTo(titleLabel.snp.bottom).offset(5)
+            make.leading.equalTo(titleLabel)
+            make.bottom.equalToSuperview().offset(-10)
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+Explanation:
+
+Step 1: Create a custom cell class.
+class MyCell: UITableViewCell {
+
+
+We inherit from UITableViewCell to create our own customized row.
+
+Step 2: Create labels.
+let titleLabel = UILabel()
+let subtitleLabel = UILabel()
+
+
+- titleLabel displays the main information, such as a name.
+- subtitleLabel displays additional information, such as a phone number.
+Step 3: Initialize the cell.
+override init(style: UITableViewCell.CellStyle,
+              reuseIdentifier: String?) {
+    super.init(style: style, reuseIdentifier: reuseIdentifier)
+}
+
+
+- init initializes the cell.
+- super.init calls the parent class initializer.
+- reuseIdentifier helps the table view reuse existing cells efficiently.
+Step 4: Add labels to contentView.
+contentView.addSubview(titleLabel)
+contentView.addSubview(subtitleLabel)
+
+
+contentView is the container inside the cell where we add our UI elements.
+
+Step 5: Define constraints.
+
+We position the title at the top and the subtitle below it.
+
+Step 6: Required initializer.
+required init?(coder: NSCoder) {
+    fatalError("init(coder:) has not been implemented")
+}
+
+
+This initializer is required for storyboard/XIB initialization. We use this implementation because our example creates the cell programmatically.
+
+Important interview points:
+- UITableView displays a list of rows.
+- UITableViewCell represents an individual row.
+- contentView holds the cell's UI elements.
+- reuseIdentifier helps reuse cells and improve performance.
+Interview answer:
+
+"We create a custom UITableViewCell by subclassing UITableViewCell. Then we create UI elements such as labels and images, add them to the cell's contentView, and define their positions using SnapKit constraints."
+
+6. How to create a custom UICollectionViewCell using SnapKit?
+Definition: A UICollectionViewCell represents one individual item inside a collection view.
+
+A collection view can display:
+- Grid layouts.
+- Horizontal lists.
+- Image galleries.
+- Custom layouts.
+
+
+
+
+
+
+
+
+kodeco.com
+
+
+Example:
+class MyCollectionCell: UICollectionViewCell {
+
+    let titleLabel = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+
+        contentView.addSubview(titleLabel)
+
+        titleLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+Explanation:
+
+Step 1: Create a custom class.
+class MyCollectionCell: UICollectionViewCell {
+
+
+We inherit from UICollectionViewCell to create a customized collection item.
+
+Step 2: Create UI elements.
+let titleLabel = UILabel()
+
+
+We create a label to display text.
+
+Step 3: Add the label to contentView.
+contentView.addSubview(titleLabel)
+
+
+We add the label inside the cell's content area.
+
+Step 4: Define constraints.
+titleLabel.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+}
+
+
+This places the label in the center of the cell.
+
+Step 5: Required initializer.
+
+We provide the required coder initializer, just like in our custom table view cell.
+
+Important difference:
+UITableViewCell	UICollectionViewCell
+Individual table row	Individual collection item
+Usually vertical list	Grid, horizontal or custom layout
+Inherits from UITableViewCell	Inherits from UICollectionViewCell
+
+Interview answer:
+
+"First, we create a custom class by inheriting from UICollectionViewCell. Then we create UI elements such as labels and images, add them to contentView, and use SnapKit to define their positions and alignment."
+
+7. How to create nested views using SnapKit?
+Definition: Nested views mean adding one view inside another view.
+
+The view containing another view is called the parent view, and the view inside it is called the child view.
+
+Example:
+let containerView = UIView()
+let titleLabel = UILabel()
+
+// Add parent to main view
+view.addSubview(containerView)
+
+// Add child to parent
+containerView.addSubview(titleLabel)
+
+// Parent constraints
+containerView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+    make.width.equalTo(250)
+    make.height.equalTo(150)
+}
+
+// Child constraints
+titleLabel.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.equalToSuperview().offset(15)
+}
+
+
+Explanation:
+
+Step 1: Create parent and child views.
+let containerView = UIView()
+let titleLabel = UILabel()
+
+
+Step 2: Add parent to main view.
+view.addSubview(containerView)
+
+
+Step 3: Add child to parent.
+containerView.addSubview(titleLabel)
+
+
+Step 4: Define parent constraints.
+make.center.equalToSuperview()
+make.width.equalTo(250)
+make.height.equalTo(150)
+
+
+This places the parent view in the center and gives it a width of 250 and height of 150 points.
+
+Step 5: Define child constraints.
+make.top.equalToSuperview().offset(20)
+make.leading.equalToSuperview().offset(15)
+
+
+This places the label 20 points from the parent's top and 15 points from its leading edge.
+NESTED VIEW STRUCTURE
+Main View
+Parent: containerView
+Child: titleLabel
+
+
+
+
+Interview answer:
+
+"To create nested views, we first create a parent view and its child views. We add the parent view to the main view and add the child views inside the parent view. Then we define constraints for both using SnapKit."
+
+8. How to create responsive layouts using SnapKit?
+Definition: Responsive layouts automatically adjust UI elements according to different screen sizes and orientations.
+
+We use Auto Layout constraints instead of relying only on fixed positions and dimensions.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.leading.trailing.equalToSuperview().inset(20)
+    make.centerY.equalToSuperview()
+    make.height.equalTo(50)
+}
+
+
+Explanation:
+- leading: Leaves 20 points from the leading edge.
+- trailing: Leaves 20 points from the trailing edge.
+- centerY: Vertically centers the view.
+- height: Sets the height to 50 points.
+Important concept: Why didn't we define width?
+
+Because we defined both leading and trailing constraints.
+
+Auto Layout automatically calculates the width.
+
+Formula:
+\[
+Width = SuperviewWidth - LeftSpacing - RightSpacing
+\]
+
+For example:
+Superview width = 300 points
+20 pt left260 pt view20 pt right
+
+myView
+
+
+
+260 points
+300 − 20 − 20 = 260
+If the superview width changes to 400 points, the view width automatically becomes 360 points.
+
+Interview answer:
+
+"We create responsive layouts using Auto Layout constraints instead of fixed positions. We can use leading, trailing, top, and bottom constraints so views automatically adjust according to different screen sizes."
+
+9. How to work with UIScrollView and SnapKit?
+Definition: UIScrollView allows users to scroll when content is larger than the visible screen area.
+
+For example, imagine a registration form with 15 input fields. All fields might not fit on one screen, so we use a scroll view to scroll through them.
+
+
+
+
+
+
+
+
+
+
+Important terms:
+- UIScrollView – Allows scrolling.
+- contentView – Container that holds the content.
+- Main View – The main screen that contains the scroll view.
+Example:
+let scrollView = UIScrollView()
+let contentView = UIView()
+
+// Add scroll view to main view
+view.addSubview(scrollView)
+
+// Add content view inside scroll view
+scrollView.addSubview(contentView)
+
+// Scroll view constraints
+scrollView.snp.makeConstraints { make in
+    make.edges.equalTo(view.safeAreaLayoutGuide)
+}
+
+// Content view constraints
+contentView.snp.makeConstraints { make in
+    make.edges.equalToSuperview()
+    make.width.equalToSuperview()
+}
+
+// Add label
+contentView.addSubview(myLabel)
+
+// Label constraints
+myLabel.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.equalToSuperview().offset(20)
+    make.bottom.equalToSuperview().offset(-20)
+}
+
+
+Explanation:
+
+Step 1: Create scroll view and content view.
+let scrollView = UIScrollView()
+let contentView = UIView()
+
+
+The scroll view allows scrolling, while the content view holds the UI elements.
+
+Step 2: Add them to each other.
+view.addSubview(scrollView)
+scrollView.addSubview(contentView)
+
+
+The scroll view is added to the main screen, and the content view is added inside the scroll view.
+
+Step 3: Set scroll view constraints.
+scrollView.snp.makeConstraints { make in
+    make.edges.equalTo(view.safeAreaLayoutGuide)
+}
+
+
+This makes the scroll view occupy the available safe area.
+
+Step 4: Set content view constraints.
+contentView.snp.makeConstraints { make in
+    make.edges.equalToSuperview()
+    make.width.equalToSuperview()
+}
+
+
+- edges.equalToSuperview() – Attaches the content view to the scroll view's content area.
+- width.equalToSuperview() – Makes the content view the same width as the scroll view.
+Why do we set the width?
+
+Because we want vertical scrolling. Making the content view the same width as the scroll view prevents it from becoming wider than the visible area.
+
+Step 5: Add UI elements.
+contentView.addSubview(myLabel)
+
+
+We add labels, buttons, and text fields inside the content view.
+
+Step 6: Define constraints.
+
+We position the elements inside the content view.
+
+Very important interview point:
+
+For vertical scrolling, Auto Layout must know the content's total height. We usually achieve this by connecting the top of the first element and the bottom of the last element to the content view, with suitable heights and spacing for all elements.
+
+For a modern, explicit SnapKit setup, you can also use a content layout guide:
+scrollView.addSubview(contentView)
+
+contentView.snp.makeConstraints { make in
+    make.edges.equalTo(scrollView.contentLayoutGuide)
+    make.width.equalTo(scrollView.frameLayoutGuide)
+}
+
+
+This makes the content view's width equal to the visible scroll view frame, while its height can grow with its content.
+
+Interview answer:
+
+"UIScrollView allows users to scroll when the content is larger than the visible screen. We create a contentView inside the scrollView to hold all UI elements. Then we define constraints for the scrollView and contentView using SnapKit. For vertical scrolling, we make the content width equal to the scroll view width and define the content height through its subviews."
+
+10. How to work with UIStackView and SnapKit?
+Definition: UIStackView is a container view that automatically arranges multiple UI elements vertically or horizontally.
+
+Two types:
+- .vertical – One element below another.
+- .horizontal – One element beside another.
+Example:
+let stackView = UIStackView()
+
+let label1 = UILabel()
+let label2 = UILabel()
+let button = UIButton()
+
+// Set axis
+stackView.axis = .vertical
+
+// Set spacing
+stackView.spacing = 10
+
+// Add arranged subviews
+stackView.addArrangedSubview(label1)
+stackView.addArrangedSubview(label2)
+stackView.addArrangedSubview(button)
+
+// Add stack view to main view
+view.addSubview(stackView)
+
+// SnapKit constraints
+stackView.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.trailing.equalToSuperview().inset(20)
+}
+
+
+Explanation:
+
+Step 1: Create a stack view.
+let stackView = UIStackView()
+
+
+Step 2: Define the axis.
+stackView.axis = .vertical
+
+
+This arranges elements one below another.
+
+If we use .horizontal, elements appear side by side.
+
+Step 3: Define spacing.
+stackView.spacing = 10
+
+
+This leaves 10 points of space between arranged elements.
+
+Step 4: Add arranged subviews.
+stackView.addArrangedSubview(label1)
+stackView.addArrangedSubview(label2)
+stackView.addArrangedSubview(button)
+
+
+This adds the labels and button to the stack view's arranged content.
+
+Step 5: Add stack view to main view.
+view.addSubview(stackView)
+
+
+Step 6: Define SnapKit constraints.
+stackView.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.trailing.equalToSuperview().inset(20)
+}
+
+
+This positions the stack view in the main view.
+Vertical UIStackView
+Label 1
+
+Label 2
+
+Button
+
+
+Each arranged element is automatically placed below the previous one.
+Very important interview point
+UIStackView automatically arranges its arranged subviews.
+
+This means:
+- We generally don't need to define individual position constraints for every label or button inside the stack view.
+- Stack view handles the arrangement and spacing.
+- We use SnapKit to define the stack view's position and size.
+- We can control arrangement using axis, spacing, alignment, and distribution.
+Interview answer:
+
+"First, we create a UIStackView and define its axis and spacing. Then we add the required UI elements using addArrangedSubview(), add the stack view to the main view, and define its position and size using SnapKit constraints."
+
+1. Constraint Activation
+Definition: Constraint activation means enabling a constraint so that Auto Layout starts applying it to position or size a view.
+
+Example:
+var widthConstraint: Constraint?
+
+myView.snp.makeConstraints { make in
+    widthConstraint = make.width.equalTo(200).constraint
+}
+
+widthConstraint?.activate()
+
+
+Remember:
+- activate() enables a constraint.
+- SnapKit automatically activates constraints created using makeConstraints.
+- You can use activate() when reactivating a previously deactivated constraint.
+2. Deactivate a Constraint
+Definition: Deactivating a constraint means disabling it so Auto Layout stops applying that layout rule.
+
+Example:
+var widthConstraint: Constraint?
+
+myView.snp.makeConstraints { make in
+    widthConstraint = make.width.equalTo(200).constraint
+}
+
+widthConstraint?.deactivate()
+
+
+Remember:
+- deactivate() disables a constraint.
+- We store the constraint reference in a Constraint variable.
+- ?. safely calls the method only if the constraint exists.
+3. Update an Existing Constraint
+Definition: Updating a constraint means changing its existing value, such as changing a view's width from 200 to 300.
+
+Example:
+myView.snp.updateConstraints { make in
+    make.width.equalTo(300)
+}
+
+
+Remember:
+- updateConstraints updates existing constraints.
+- Use it when you want to change a constraint value.
+4. Avoid Duplicate Constraints
+Definition: Duplicate constraints happen when we accidentally add the same constraint more than once.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.width.equalTo(200)
+}
+
+
+If we repeatedly call makeConstraints for the same view, we may create duplicate constraints.
+
+How to avoid them:
+- Create constraints only once.
+- Use updateConstraints when you need to change existing constraint values.
+- Avoid repeatedly calling makeConstraints for the same constraints.
+5. Avoid Conflicting Constraints
+Definition: Conflicting constraints happen when two or more constraints give Auto Layout contradictory instructions.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.width.equalTo(100)
+    make.width.equalTo(200)
+}
+
+
+Here, the same view is given two different widths: 100 and 200.
+
+Auto Layout cannot satisfy both.
+
+How to avoid them:
+- Don't give contradictory values to the same constraint.
+- Check your constraints carefully.
+- Remove or update incorrect constraints.
+6. Debug SnapKit Layout Issues
+Definition: Debugging means finding and fixing problems when a view is not appearing in the expected position or size.
+
+Example:
+print(myView.frame)
+
+
+This helps us check the view's current position and size.
+
+Other debugging methods:
+- Check Auto Layout warnings in the Xcode console.
+- Use Xcode's View Debugger.
+- Check whether constraints are correct and active.
+7. Handle Ambiguous Layouts
+Definition: An ambiguous layout happens when Auto Layout doesn't have enough constraints to determine a view's exact position or size.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.top.equalToSuperview().offset(20)
+    make.leading.equalToSuperview().offset(20)
+}
+
+
+Here, we have defined only the top and leading positions. We haven't provided enough information to determine the width and height.
+
+How to fix it:
+- Add missing width constraints.
+- Add missing height constraints.
+- Provide enough positional constraints to determine the view's complete layout.
+8. Handle Unsatisfiable Constraints
+Definition: Unsatisfiable constraints happen when two or more constraints contradict each other, and Auto Layout cannot satisfy all of them.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.width.equalTo(100)
+    make.width.equalTo(200)
+}
+
+
+Here, the view cannot have both widths at the same time.
+
+How to fix it:
+1. Check the Xcode console for constraint warnings.
+2. Identify the conflicting constraints.
+3. Remove or update the incorrect constraints.
+
+
+1. How to use SnapKit inside UIViewController?
+Definition:
+
+We use SnapKit inside a UIViewController to create and position UI elements programmatically without writing lengthy Auto Layout code.
+
+We usually define the initial UI setup and constraints inside viewDidLoad().
+
+Example:
+import UIKit
+import SnapKit
+
+class ViewController: UIViewController {
+
+    let myView = UIView()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        view.addSubview(myView)
+
+        myView.backgroundColor = .blue
+
+        myView.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+            make.width.equalTo(200)
+            make.height.equalTo(100)
+        }
+    }
+}
+
+
+Explanation:
+1. ViewController: UIViewController – Creates a class that inherits from UIViewController.
+2. let myView = UIView() – Creates a view.
+3. override func viewDidLoad() – Overrides the parent class method.
+4. super.viewDidLoad() – Calls the parent class implementation.
+5. view.addSubview(myView) – Adds the view to the main view.
+6. myView.snp.makeConstraints – Defines the view's constraints.
+7. center.equalToSuperview() – Places the view in the center.
+Important concepts you asked about
+A. Why do we use override?
+
+viewDidLoad() is already defined in UIViewController.
+
+We use override because we want to provide our own implementation and add our custom code.
+
+B. Why do we call super.viewDidLoad()?
+
+super refers to the parent class.
+
+We call super.viewDidLoad() to execute the parent class's implementation before running our own code.
+
+C. Why do we use viewDidLoad()?
+
+It is called after the view controller's view has loaded into memory.
+
+We commonly use it to:
+- Create UI elements.
+- Add subviews.
+- Configure buttons and labels.
+- Define initial SnapKit constraints.
+D. Can we override other methods?
+
+Yes! UIViewController provides several lifecycle methods.
+Method	Purpose
+viewDidLoad()	Called after the view loads into memory
+viewWillAppear()	Called before the view appears
+viewDidAppear()	Called after the view appears
+viewWillDisappear()	Called before the view disappears
+viewDidDisappear()	Called after the view disappears
+
+Example:
+override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+
+    print("View is about to appear")
+}
+
+
+Remember:
+- override = Provide your own implementation of an inherited method.
+- super = Call the parent class implementation.
+- viewDidLoad() = Initial screen setup.
+- viewDidLoad() normally runs once per loading of the view, not every time it appears.
+
+2. How to use SnapKit inside a custom UIView?
+Definition:
+
+A custom UIView is a view that we create ourselves by inheriting from the existing UIView class.
+
+We use it to create reusable UI components and define their internal constraints using SnapKit.
+
+Example:
+class CustomView: UIView {
+
+    let myLabel = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+
+        addSubview(myLabel)
+
+        myLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+Explanation:
+1. CustomView: UIView – Creates a custom class inheriting from UIView.
+2. let myLabel = UILabel() – Creates a label.
+3. override init(frame:) – Overrides the parent initializer.
+4. super.init(frame: frame) – Calls the parent initializer.
+5. addSubview(myLabel) – Adds the label inside CustomView.
+6. myLabel.snp.makeConstraints – Defines the label's position.
+7. required init?(coder:) – Required initializer for storyboard or nib decoding.
+Important concepts you asked about
+A. Why don't we use view.addSubview() here?
+
+Because we are already inside the custom UIView.
+
+We can simply write:
+addSubview(myLabel)
+
+
+This is equivalent to:
+self.addSubview(myLabel)
+
+
+The label is added directly inside CustomView.
+
+B. Why do we use init(frame:)?
+
+init is an initializer. It initializes an object when it is created.
+
+We use init(frame:) because our custom class inherits from UIView.
+
+When we create:
+let customView = CustomView()
+
+
+The initializer runs and prepares the custom view.
+
+C. Why do we create two separate classes?
+
+We create:
+1. CustomView – Defines the UI elements and their internal constraints.
+2. ViewController – Creates the custom view, adds it to the main view, and positions it.
+Example of adding CustomView to ViewController:
+let customView = CustomView()
+
+view.addSubview(customView)
+
+customView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+    make.width.height.equalTo(200)
+}
+
+
+D. Why do we create a separate class?
+- Improves code readability.
+- Makes code easier to maintain.
+- Allows us to reuse the same component.
+- Changes to the internal UI can be made independently.
+Remember:
+- UIView → Commonly override init(frame:).
+- Inside custom UIView → Use addSubview().
+- Inside ViewController → Use view.addSubview() to add the custom view to the main screen.
+- CustomView must still be added to the main view before it appears on screen.
+
+3. How to use SnapKit inside UITableViewCell?
+Definition:
+
+We use SnapKit inside a custom UITableViewCell to position UI elements within a table view cell.
+
+We generally add UI elements to the cell's contentView.
+
+Example:
+class CustomCell: UITableViewCell {
+
+    let myLabel = UILabel()
+
+    override init(style: UITableViewCell.CellStyle,
+                  reuseIdentifier: String?) {
+
+        super.init(style: style,
+                   reuseIdentifier: reuseIdentifier)
+
+        contentView.addSubview(myLabel)
+
+        myLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+Explanation:
+1. CustomCell: UITableViewCell – Creates a custom table view cell.
+2. myLabel = UILabel() – Creates a label.
+3. init(style:reuseIdentifier:) – Initializes the cell.
+4. super.init(...) – Calls the parent initializer.
+5. contentView.addSubview(myLabel) – Adds the label inside the cell's content view.
+6. myLabel.snp.makeConstraints – Defines the label's constraints.
+Important concepts you asked about
+A. Why do we use contentView.addSubview()?
+
+Because contentView is the dedicated area inside the cell where we place our UI elements.
+
+Instead of adding the label directly to the cell, we add it to contentView.
+
+B. What is style?
+
+style determines the built-in appearance of a UITableViewCell.
+
+UIKit provides four common styles:
+Style	Appearance
+.default	Main text label
+.subtitle	Main label and subtitle below it
+.value1	Main text left, detail text right
+.value2	Smaller main label left, detail text right
+
+For custom UI layouts, we commonly use .default and create our own elements using SnapKit.
+
+C. What is reuseIdentifier?
+
+A reuse identifier is a unique name used by UITableView to identify and reuse existing cells.
+
+For example:
+tableView.register(
+    CustomCell.self,
+    forCellReuseIdentifier: "MyCell"
+)
+
+
+To retrieve a reusable cell:
+let cell = tableView.dequeueReusableCell(
+    withIdentifier: "MyCell",
+    for: indexPath
+)
+
+
+Both identifiers must match.
+
+D. Why do we use a reuse identifier?
+
+Imagine a table has 100 rows, but only 6 rows are visible.
+
+When you scroll:
+- Cells moving off-screen can be reused.
+- New data is placed inside those cells.
+- This reduces unnecessary cell creation and improves performance.
+E. How do we know which initializer to use?
+
+The initializer comes from the UIKit class we inherit from.
+
+For UITableViewCell, we commonly override:
+init(style:reuseIdentifier:)
+
+
+Remember:
+- contentView = Area inside the cell for UI elements.
+- style = Built-in cell appearance.
+- reuseIdentifier = Unique name used for cell reuse.
+- dequeueReusableCell() = Retrieves a reusable cell.
+
+4. How to use SnapKit inside UICollectionViewCell?
+Definition:
+
+We use SnapKit inside a custom UICollectionViewCell to position UI elements within each collection view item.
+
+Just like UITableViewCell, we add UI elements to its contentView.
+
+Example:
+class CustomCollectionCell: UICollectionViewCell {
+
+    let myLabel = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+
+        contentView.addSubview(myLabel)
+
+        myLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+Explanation:
+1. CustomCollectionCell: UICollectionViewCell – Creates a custom collection view cell.
+2. myLabel = UILabel() – Creates a label.
+3. init(frame:) – Initializes the cell.
+4. super.init(frame: frame) – Calls the parent initializer.
+5. contentView.addSubview(myLabel) – Adds the label inside the content view.
+6. myLabel.snp.makeConstraints – Defines the label's position.
+Important concepts you asked about
+A. Why do we use init(frame:) even though it is also a cell?
+
+Because UITableViewCell and UICollectionViewCell are two different UIKit classes.
+
+They have different initializers.
+UITableViewCell	UICollectionViewCell
+init(style:reuseIdentifier:)	init(frame:)
+Supports built-in cell styles	No equivalent built-in text styles
+Reuse identifier passed to initializer	Reuse managed separately by collection view
+
+UICollectionViewCell receives a frame that represents its size and position in the collection view's layout.
+
+B. How does collection view reuse work?
+
+Collection views also reuse cells.
+
+Example:
+collectionView.register(
+    CustomCollectionCell.self,
+    forCellWithReuseIdentifier: "MyCell"
+)
+
+
+Retrieve a cell:
+let cell = collectionView.dequeueReusableCell(
+    withReuseIdentifier: "MyCell",
+    for: indexPath
+)
+
+
+C. What is the difference between UITableViewCell and UICollectionViewCell?
+UITableViewCell	UICollectionViewCell
+Used for rows in a table	Used for items in a collection
+Commonly arranged vertically	Can be arranged in grids, horizontally, or custom layouts
+init(style:reuseIdentifier:)	init(frame:)
+Uses contentView	Uses contentView
+
+Remember:
+- UICollectionViewCell → init(frame:).
+- UITableViewCell → init(style:reuseIdentifier:).
+- Both use contentView for their internal UI elements.
+- Both support cell reuse.
+
+5. How to create reusable UI components?
+Definition:
+
+Reusable UI components are custom views or UI elements that we create once and use in multiple places without rewriting the same code.
+
+Example:
+
+Create a common ProfileView class:
+class ProfileView: UIView {
+
+    let nameLabel = UILabel()
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+
+        addSubview(nameLabel)
+
+        nameLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+}
+
+
+Now we can create different instances:
+let profile1 = ProfileView()
+profile1.nameLabel.text = "John"
+
+let profile2 = ProfileView()
+profile2.nameLabel.text = "David"
+
+let profile3 = ProfileView()
+profile3.nameLabel.text = "Alex"
+
+
+All three instances have the same UI design but display different names.
+
+Explanation:
+1. Create a common custom UIView class.
+2. Define UI elements inside it.
+3. Define their constraints using SnapKit.
+4. Create multiple instances of that class.
+5. Give each instance different data.
+Why do we use reusable UI components?
+- Code readability.
+- Less code duplication.
+- Easy maintenance.
+- Consistent UI design.
+- Reusability across different screens.
+Important concept you asked about
+You explained that we create a common class with all the labels and constraints, then call it for different instances and give different values.
+
+That is exactly the idea!
+
+Remember:
+
+One class = One common UI design.
+
+Multiple instances = Same design with different data.
+
+6. How to use SnapKit with Safe Areas?
+Definition:
+
+Safe Area is the area where important UI elements can be displayed without being obstructed by system UI, such as the status bar, Dynamic Island/notch, and home indicator.
+
+We use safeAreaLayoutGuide with SnapKit to position views relative to the safe area.
+
+Example:
+myView.snp.makeConstraints { make in
+    make.top.equalTo(
+        view.safeAreaLayoutGuide.snp.top
+    ).offset(20)
+
+    make.leading.trailing.equalToSuperview().inset(20)
+}
+
+
+Explanation:
+1. safeAreaLayoutGuide – Refers to the safe area.
+2. snp.top – Refers to its top edge.
+3. offset(20) – Adds 20 points of spacing from the safe area's top.
+4. leading.trailing – Gives 20 points of horizontal spacing from the superview's edges.
+Important concept you asked about
+You initially said that Safe Area is the part where elements cannot be added.
+
+The correction is:
+
+Safe Area is not an area where elements cannot be added. We can place views outside it too, but they might be covered by system UI.
+
+Remember:
+- Use view.safeAreaLayoutGuide when positioning important UI elements.
+- Use .offset(20) to add spacing.
+- Safe Area helps prevent important content from being hidden behind system UI.
+- Safe Area and the complete screen bounds are not the same.
+
+7. How to create layouts without Storyboard?
+Definition:
+
+We can create the entire UI programmatically using UIKit and SnapKit instead of designing screens visually through Storyboard.
+
+Example:
+import UIKit
+import SnapKit
+
+class ViewController: UIViewController {
+
+    let myLabel = UILabel()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        view.backgroundColor = .white
+
+        myLabel.text = "Hello"
+
+        view.addSubview(myLabel)
+
+        myLabel.snp.makeConstraints { make in
+            make.center.equalToSuperview()
+        }
+    }
+}
+
+
+Explanation:
+1. Create UI elements programmatically.
+2. Configure their properties.
+3. Add them to the main view.
+4. Define constraints using SnapKit.
+Difference:
+Storyboard	Programmatic UI
+Create UI visually	Create UI using Swift code
+Drag and drop elements	Create elements using UIKit
+Set constraints visually	Set constraints using SnapKit
+UI configuration in Storyboard	UI configuration in code
+
+Remember:
+- UIKit creates UI elements.
+- SnapKit defines their positions and sizes.
+- Storyboard is not required.
+- Programmatic UI is useful for reusable and code-based layouts.

@@ -1,0 +1,2146 @@
+UIKIT 
+9/9 main topics completed
+1. What is UIKit?
+UIKit is a UI framework provided by Apple that is used to build user interfaces for iOS applications.
+
+It provides components like:
+- UIButton
+- UILabel
+- UITextField
+- UIView
+- UIViewController
+Remember: UIKit is used to create and manage the UI of iOS applications.
+2. UIKit vs SwiftUI
+Both are Apple frameworks used to build iOS user interfaces.
+UIKit	SwiftUI
+Imperative	Declarative
+Older framework	Introduced in 2019
+Uses classes	Mainly uses structs
+Supports Storyboards and XIBs	Builds UI using Swift code
+Uses Auto Layout	Uses its own layout system
+
+Examples:
+
+UIKit:
+let button = UIButton(type: .system)
+button.setTitle("Click Me", for: .normal)
+
+
+SwiftUI:
+Button("Click Me") {
+    print("Clicked")
+}
+
+
+Remember:
+- UIKit: How to create and update UI.
+- SwiftUI: Describe what the UI should look like.
+3. What is UIView?
+UIView is the basic building block of UIKit used to create and display UI elements.
+
+It represents a rectangular area on the screen.
+
+We can define:
+- Frame (position and size)
+- Background color
+- Width and height
+- Subviews
+- User interactions
+Example:
+let myView = UIView()
+
+myView.frame = CGRect(
+    x: 50,
+    y: 100,
+    width: 200,
+    height: 200
+)
+
+myView.backgroundColor = .blue
+
+view.addSubview(myView)
+
+
+Different ways to create layouts:
+Method	Purpose
+Frame	Manually defines position and size
+Auto Layout	Uses native constraints
+SnapKit	Simplifies Auto Layout syntax
+SwiftUI	Uses declarative layout
+
+SnapKit example:
+myView.snp.makeConstraints { make in
+    make.width.height.equalTo(200)
+    make.center.equalToSuperview()
+}
+
+
+SwiftUI example:
+Rectangle()
+    .fill(.blue)
+    .frame(width: 200, height: 200)
+
+
+4. What is UIViewController?
+UIViewController is a UIKit class responsible for managing a screen in an iOS application.
+
+It handles:
+- Screen lifecycle
+- User interactions
+- Managing views
+- Navigation between screens
+Example:
+class HomeViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        view.backgroundColor = .white
+    }
+}
+
+
+viewDidLoad() is called after the view has been loaded into memory.
+5. UIView vs UIViewController
+UIView	UIViewController
+Represents a UI element	Manages a screen
+Handles appearance and layout	Handles screen lifecycle
+Can contain other views	Manages a main view
+Used for reusable components	Used for screen-level logic
+Example: Product card	Example: Home screen
+
+Example:
+
+In a shopping application:
+- UIView: Product image, product name, price card.
+- UIViewController: Product listing screen, fetching products, navigation.
+Important: We can create reusable custom UIViews and use them inside multiple UIViewControllers.
+6. What is UIWindow?
+UIWindow is the main window container that displays the user interface of an iOS application.
+
+It contains the root view controller, which manages the screen.
+
+Example:
+let window = UIWindow(windowScene: windowScene)
+
+window.rootViewController = HomeViewController()
+
+window.makeKeyAndVisible()
+
+
+Remember:
+- UIWindow → Main window container.
+- UIViewController → Manages the screen.
+- UIView → Displays UI elements.
+7. What is View Hierarchy?
+View Hierarchy is the structure or arrangement of views inside one another.
+
+A parent view can contain multiple child views.
+
+Example:
+let parentView = UIView()
+let childView = UIView()
+let label = UILabel()
+
+parentView.addSubview(childView)
+childView.addSubview(label)
+
+
+Important terms:
+- Superview → The view that contains another view.
+- Subview → The view added inside another view.
+- View Hierarchy → Complete parent-child structure of views.
+What is a Root Container?
+
+The root container is the top-level container from which the UI hierarchy starts.
+
+In UIKit:
+- UIWindow is the top-level window.
+- Root UIViewController manages the main screen.
+- Root View is the main UIView managed by that controller.
+8. What are Storyboards and XIBs?
+Both are visual tools used to design UIKit interfaces without manually writing all UI code.
+Storyboard	XIB
+Designs multiple screens	Usually designs one view
+Supports Segues	Doesn't provide storyboard-style screen flow
+Manages screen flow visually	Useful for reusable components
+Can connect multiple controllers	Can be loaded into different screens
+
+Example:
+
+For a login application:
+- Storyboard: Login screen → Home screen → Profile screen.
+- XIB: Reusable login button or profile card.
+9. What is MVC Architecture?
+MVC stands for Model-View-Controller.
+
+It is a design pattern used to organize application code into three components.
+Component	Responsibility
+Model	Stores data and handles business logic
+View	Displays UI to the user
+Controller	Connects Model and View
+
+Example: Login application
+
+Model:
+struct User {
+    var username: String
+    var password: String
+}
+
+
+View:
+class LoginView: UIView {
+    let usernameField = UITextField()
+    let passwordField = UITextField()
+    let loginButton = UIButton()
+}
+
+
+Controller:
+class LoginViewController: UIViewController {
+
+    let loginView = LoginView()
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.addSubview(loginView)
+    }
+}
+
+
+Remember:
+- Model = Data.
+- View = UI.
+- Controller = Communication and coordination.
+
+Additional questions you asked in between
+These are important because interviewers may ask follow-up questions.
+1. Is Auto Layout part of SwiftUI?
+No. Auto Layout is Apple's native constraint-based layout system used with UIKit.
+
+SwiftUI has its own declarative layout system.
+2. What is SnapKit?
+SnapKit is a third-party library built on top of UIKit's Auto Layout system.
+
+It simplifies writing constraints.
+myView.snp.makeConstraints { make in
+    make.center.equalToSuperview()
+}
+
+
+3. What do we do inside UIView if we define everything in UIViewController?
+UIView is used to create reusable UI components and manage their appearance and layout.
+
+UIViewController manages the screen and uses those components.
+
+For example:
+- UIView → Profile card.
+- UIViewController → Profile screen.
+4. Do we call UIView inside UIViewController?
+Yes. We generally create or instantiate UIViews inside a UIViewController and add them using:
+view.addSubview(customView)
+
+
+Not every UI element needs a custom UIView subclass, though.
+5. If 10 screens use the same profile card, where should we create it?
+We create a reusable custom UIView and use it across all 10 screens.
+
+This avoids code duplication and makes maintenance easier.
+6. What is a Root Container?
+It is the top-level container of the UI hierarchy.
+
+In UIKit, UIWindow acts as the window container, and the root view controller manages the main view hierarchy.
+7. What is the difference between Root View and Root ViewController?
+- Root ViewController → The controller assigned to manage the window's initial screen.
+- Root View → The main UIView managed by that controller.
+
+What is the ViewController Lifecycle?
+Answer:
+
+The UIViewController lifecycle is the sequence of methods called by iOS when a view controller's view is created, loaded, displayed, appears on the screen, and disappears.
+
+These lifecycle methods help us perform tasks at different stages of a screen's lifetime.
+
+Lifecycle order:
+1. loadView()
+   
+   Creates the view.
+2. viewDidLoad()
+   
+   Called after the view is loaded.
+3. viewWillAppear()
+   
+   Called just before the view appears.
+4. viewDidAppear()
+   
+   Called after the view appears.
+5. viewWillDisappear()
+   
+   Called just before the view disappears.
+6. viewDidDisappear()
+   
+   Called after the view disappears.
+
+Example:
+import UIKit
+
+class HomeViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        print("View Did Load")
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        print("View Will Appear")
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        print("View Did Appear")
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        print("View Will Disappear")
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        print("View Did Disappear")
+    }
+}
+
+
+Real-world example:
+
+Imagine opening a Home screen:
+- viewDidLoad() → Set up buttons and labels.
+- viewWillAppear() → Refresh screen data.
+- viewDidAppear() → Start animations.
+When navigating away:
+- viewWillDisappear() → Prepare to leave the screen.
+- viewDidDisappear() → Stop tasks related to the visible screen.
+Important interview point: viewDidLoad() generally runs once per loaded view instance, whereas appearance methods can run multiple times as the screen appears and disappears.
+
+Question 2/8: What is loadView()?
+loadView() is responsible for creating the view that a view controller manages.
+
+For example, if you're building the screen entirely using code, you can override loadView() and assign a root view:
+override func loadView() {
+    let customView = UIView()
+    customView.backgroundColor = .white
+    view = customView
+}
+
+
+Important: If you're using Storyboards or XIBs, UIKit normally creates and loads the view for you. You generally don't need to override loadView().
+
+Question 3/8: What is viewDidLoad()?
+viewDidLoad() is called after the view has been successfully loaded into memory.
+
+We commonly use it to:
+- Set up buttons and labels.
+- Configure the UI.
+- Set delegates and data sources.
+- Perform initial setup.
+Example:
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    view.backgroundColor = .white
+    print("View loaded")
+}
+
+Question 4/8: What is viewWillAppear()?
+viewWillAppear() is called just before the view controller's view appears on the screen.
+
+We commonly use it to:
+- Refresh data whenever the screen is about to appear.
+- Update UI elements.
+- Show or hide the navigation bar.
+Example:
+override func viewWillAppear(_ animated: Bool) {
+    super.viewWillAppear(animated)
+
+    print("View is about to appear")
+
+}
+
+Question 5/8: What is viewDidAppear()?
+viewDidAppear() is called after the view has appeared on the screen.
+
+Common uses:
+- Starting animations.
+- Starting video playback.
+- Triggering tasks that should happen only after the screen is visible.
+Example:
+override func viewDidAppear(_ animated: Bool) {
+    super.viewDidAppear(animated)
+
+    print("View appeared on screen")
+}
+
+Question 6/8: What is viewWillDisappear()?
+viewWillDisappear() is called just before the view disappears from the screen.
+
+Common uses:
+- Stop animations.
+- Dismiss the keyboard.
+- Save temporary changes.
+- Pause activities that shouldn't continue while leaving the screen.
+Example:
+override func viewWillDisappear(_ animated: Bool) {
+    super.viewWillDisappear(animated)
+
+    print("View is about to disappear")
+}
+
+Question 7/8: What is viewDidDisappear()?
+viewDidDisappear() is called after the view has disappeared from the screen.
+
+Common uses:
+- Stop screen-specific timers.
+- Stop background activities related to that screen.
+- Clean up resources that are no longer needed.
+Example:
+override func viewDidDisappear(_ animated: Bool) {
+    super.viewDidDisappear(animated)
+
+    print("View disappeared")
+}
+
+Question 7 completed
+Question 8/8: Difference between viewDidLoad() and viewWillAppear()
+viewDidLoad():
+- Called after the view is loaded into memory.
+- Usually called once per view loading.
+- Used for initial UI setup, configuring buttons, labels, delegates, etc.
+viewWillAppear():
+- Called just before the view appears on the screen.
+- Can be called multiple times.
+- Used to refresh data and update the UI whenever the user returns to the screen.
+Question 8 completed
+UIViewController Lifecycle – Completed!
+
+
+Question 1/9: What is UILabel?
+UILabel is a UIKit component used to display static or read-only text on the screen.
+
+For example:
+- Displaying a username.
+- Showing a title or heading.
+- Displaying descriptions or messages.
+Swift example:
+let label = UILabel()
+label.text = "Hello, World!"
+label.textColor = .black
+label.font = .systemFont(ofSize: 20)
+label.textAlignment = .center
+
+view.addSubview(label)
+
+
+Question 2/9: What is UIButton?
+
+
+
+
+
+
+
+
+
+
+UIButton is a UIKit component used to create interactive buttons that respond when a user taps them.
+
+Common uses:
+- Login button.
+- Submit button.
+- Save button.
+- Cancel button.
+Swift example:
+let button = UIButton(type: .system)
+
+button.setTitle("Login", for: .normal)
+
+button.addTarget(
+    self,
+    action: #selector(loginTapped),
+    for: .touchUpInside
+)
+
+view.addSubview(button)
+
+@objc func loginTapped() {
+    print("Login button tapped")
+}
+
+Question 3/9: What is UITextField?
+UITextField is a UIKit component used to accept a single line of text input from the user.
+
+Common uses:
+- Username input.
+- Email input.
+- Password input.
+- Search field.
+Swift example:
+let textField = UITextField()
+
+textField.placeholder = "Enter your email"
+textField.borderStyle = .roundedRect
+textField.keyboardType = .emailAddress
+
+view.addSubview(textField)
+
+
+
+Question 4/9: What is UITextView?
+UITextView is a UIKit component used to display and accept multiple lines of text.
+
+Common uses:
+- Notes application.
+- Feedback form.
+- Comments section.
+- Message input area.
+Swift example:
+let textView = UITextView()
+
+textView.text = "Enter your feedback here..."
+textView.font = .systemFont(ofSize: 16)
+textView.isEditable = true
+
+view.addSubview(textView)
+
+
+
+Question 5/9: What is UIImageView?
+
+
+
+
+
+
+
+
+
+
+UIImageView is a UIKit component used to display images in an iOS application.
+
+Common uses:
+- Profile pictures.
+- Product images.
+- App logos.
+- Background images.
+Swift example:
+let imageView = UIImageView()
+
+imageView.image = UIImage(named: "profile")
+imageView.contentMode = .scaleAspectFit
+imageView.clipsToBounds = true
+
+view.addSubview(imageView)
+
+
+Here:
+- image sets the image to display.
+- contentMode controls how the image fits inside the image view.
+- .scaleAspectFit maintains the image's aspect ratio while fitting it inside the view.
+- clipsToBounds clips content outside the view's bounds.
+
+
+Question 6/9: What is UIScrollView?
+
+
+
+
+
+
+
+
+
+
+UIScrollView is a UIKit component that allows users to scroll through content that is larger than the visible screen area.
+
+Common uses:
+- Long forms.
+- Long articles.
+- Image galleries.
+- Screens with lots of content.
+Swift example:
+let scrollView = UIScrollView()
+
+scrollView.frame = view.bounds
+scrollView.contentSize = CGSize(
+    width: view.bounds.width,
+    height: 1000
+)
+
+view.addSubview(scrollView)
+
+
+Here:
+- frame defines the visible area of the scroll view.
+- contentSize defines the total size of the scrollable content.
+Important interview point: UIScrollView supports both vertical and horizontal scrolling. Components such as UITableView and UICollectionView are built on top of scrolling functionality.
+
+
+
+Question 7/9: What is UIStackView?
+
+
+
+
+
+
+
+
+
+
+UIStackView is a UIKit component used to arrange multiple views horizontally or vertically in an organized way.
+
+Instead of manually adding constraints between every view, UIStackView manages their layout for you.
+
+Common uses:
+- Arranging labels and buttons.
+- Creating login forms.
+- Building profile layouts.
+- Organizing multiple UI components.
+Swift example:
+let stackView = UIStackView()
+
+stackView.axis = .vertical
+stackView.spacing = 10
+stackView.alignment = .fill
+stackView.distribution = .fill
+
+let label = UILabel()
+label.text = "Welcome"
+
+let button = UIButton(type: .system)
+button.setTitle("Login", for: .normal)
+
+stackView.addArrangedSubview(label)
+stackView.addArrangedSubview(button)
+
+view.addSubview(stackView)
+
+
+Here:
+- axis defines horizontal or vertical arrangement.
+- spacing defines the space between views.
+- alignment controls how views align across the stack.
+- distribution controls how available space is distributed.
+Important interview point:
+- .vertical → Arranges views from top to bottom.
+- .horizontal → Arranges views from left to right.
+
+
+Question 8/9: What is UIAlertController?
+
+
+
+
+
+
+
+
+
+
+UIAlertController is a UIKit component used to display alerts and action sheets to the user.
+
+Common uses:
+- Showing error messages.
+- Asking for confirmation before deleting something.
+- Displaying success messages.
+- Showing multiple action options.
+Swift example:
+let alert = UIAlertController(
+    title: "Delete",
+    message: "Are you sure you want to delete?",
+    preferredStyle: .alert
+)
+
+let yesAction = UIAlertAction(
+    title: "Yes",
+    style: .destructive
+) { _ in
+    print("Deleted")
+}
+
+let cancelAction = UIAlertAction(
+    title: "Cancel",
+    style: .cancel
+)
+
+alert.addAction(yesAction)
+alert.addAction(cancelAction)
+
+present(alert, animated: true)
+
+
+There are two commonly used styles:
+1. .alert – Displays a dialog in the center of the screen.
+2. .actionSheet – Displays a list of actions for the user to choose from.
+Important interview point: UIAlertController is presented using present(_:animated:), and its buttons are handled using UIAlertAction.
+
+
+Question 9/9: What is UIActivityIndicatorView?
+
+
+
+
+
+
+
+
+
+
+UIActivityIndicatorView is a UIKit component used to show a loading indicator while a task is being performed.
+
+Common uses:
+- Loading data from an API.
+- Fetching images from a server.
+- Processing or submitting a form.
+- Waiting for a network response.
+Swift example:
+let loader = UIActivityIndicatorView(style: .large)
+
+loader.center = view.center
+
+view.addSubview(loader)
+
+// Start loading animation
+loader.startAnimating()
+
+// Stop loading animation
+loader.stopAnimating()
+
+
+Here:
+- startAnimating() starts the loading animation.
+- stopAnimating() stops the animation.
+- .large sets the indicator's size.
+Important interview point: It gives visual feedback to the user that an operation is in progress.
+
+Question 1/9: What is Auto Layout?
+Auto Layout is a UIKit layout system used to position and size UI elements based on constraints rather than fixed coordinates.
+
+It helps your UI adjust to different:
+- iPhone screen sizes.
+- iPad screen sizes.
+- Device orientations.
+- Dynamic content sizes.
+Example:
+
+Imagine you have a Login button.
+
+Without Auto Layout, you might give it a fixed position:
+button.frame = CGRect(
+    x: 100,
+    y: 300,
+    width: 200,
+    height: 50
+)
+
+
+This position might not work well on every screen size.
+
+With Auto Layout, you can center the button horizontally and give it a fixed width and height:
+button.translatesAutoresizingMaskIntoConstraints = false
+
+NSLayoutConstraint.activate([
+    button.centerXAnchor.constraint(
+        equalTo: view.centerXAnchor
+    ),
+    button.centerYAnchor.constraint(
+        equalTo: view.centerYAnchor
+    ),
+    button.widthAnchor.constraint(equalToConstant: 200),
+    button.heightAnchor.constraint(equalToConstant: 50)
+])
+
+
+Now the button stays centered even when the screen size changes.
+
+Important interview point: Auto Layout uses constraints to calculate the position and size of views dynamically.
+Important interview point:
+- Frame-based layout → Uses fixed coordinates.
+- Auto Layout → Uses constraints to calculate positions and sizes dynamically.
+
+
+
+Question 2/9: What are Constraints?
+
+
+
+
+
+
+
+
+
+
+Constraints are rules that define the position, size, and relationship between UI elements.
+
+For example, you can define rules like:
+- A button should be 20 points below a label.
+- An image should be centered horizontally.
+- A button should have a width of 200 points.
+- A label should maintain 16 points of spacing from the screen's leading edge.
+Swift example:
+NSLayoutConstraint.activate([
+    button.centerXAnchor.constraint(
+        equalTo: view.centerXAnchor
+    ),
+    button.widthAnchor.constraint(
+        equalToConstant: 200
+    )
+])
+
+
+Here:
+- centerXAnchor defines horizontal positioning.
+- widthAnchor defines the button's width.
+- equalToConstant sets a fixed measurement.
+Important interview point: Constraints tell Auto Layout how views should be positioned and sized relative to their parent views or other views.
+
+Question 3/9: What are Leading and Trailing Constraints?
+Leading and trailing constraints define the horizontal position and spacing of a view.
+- Leading: The starting edge of a view.
+- Trailing: The ending edge of a view.
+For left-to-right languages:
+- Leading = Left.
+- Trailing = Right.
+For right-to-left languages, they automatically adapt.
+
+
+
+
+
+
+
+
+
+
+Example:
+
+Imagine a button that should have 20 points of spacing from both horizontal edges of its parent view.
+NSLayoutConstraint.activate([
+    button.leadingAnchor.constraint(
+        equalTo: view.leadingAnchor,
+        constant: 20
+    ),
+    button.trailingAnchor.constraint(
+        equalTo: view.trailingAnchor,
+        constant: -20
+    )
+])
+
+
+Here:
+- Leading constraint sets 20 points from the starting edge.
+- Trailing constraint sets 20 points from the ending edge.
+- The negative constant on trailing moves the button inward from the trailing edge.
+Important interview point: Prefer leadingAnchor and trailingAnchor over leftAnchor and rightAnchor because they support right-to-left languages.
+
+Question 4/9: What are Top and Bottom Constraints?
+Top and bottom constraints define the vertical position and spacing of a UI element.
+- Top: Defines the distance from the top edge.
+- Bottom: Defines the distance from the bottom edge.
+
+
+
+
+
+
+
+
+
+
+Swift example:
+NSLayoutConstraint.activate([
+    button.topAnchor.constraint(
+        equalTo: view.topAnchor,
+        constant: 100
+    ),
+    button.bottomAnchor.constraint(
+        equalTo: view.bottomAnchor,
+        constant: -100
+    )
+])
+
+
+Here:
+- Top constraint positions the button 100 points below the top edge.
+- Bottom constraint positions it 100 points above the bottom edge.
+Important interview point: Top and bottom constraints control vertical positioning, while leading and trailing constraints control horizontal positioning.
+
+
+Question 5/9: What are Center X and Center Y Constraints?
+Center X and Center Y constraints are used to center a UI element horizontally or vertically inside its parent view or relative to another view.
+- Center X: Centers the view horizontally.
+- Center Y: Centers the view vertically.
+
+
+
+
+
+
+
+
+
+
+Swift example:
+NSLayoutConstraint.activate([
+    button.centerXAnchor.constraint(
+        equalTo: view.centerXAnchor
+    ),
+    button.centerYAnchor.constraint(
+        equalTo: view.centerYAnchor
+    )
+])
+
+
+Here:
+- centerXAnchor aligns the horizontal center.
+- centerYAnchor aligns the vertical center.
+When both are applied, the button appears in the center of the parent view.
+
+Important interview point: Center X controls horizontal centering, and Center Y controls vertical centering
+
+
+
+uestion 6/9: What are Width and Height Constraints?
+Width and height constraints define the size of a UI element.
+- Width constraint: Defines how wide a view should be.
+- Height constraint: Defines how tall a view should be.
+
+
+
+
+
+
+
+
+
+
+Swift example:
+NSLayoutConstraint.activate([
+    button.widthAnchor.constraint(
+        equalToConstant: 200
+    ),
+    button.heightAnchor.constraint(
+        equalToConstant: 50
+    )
+])
+
+Question 7/9: What is Safe Area?
+"Safe Area is the area of the screen where we can place UI elements without overlapping with system interface elements such as the status bar, Dynamic Island, notch, and home indicator. We use Safe Area to ensure our UI is displayed properly across different iPhone devices."
+
+Important interview point: We use safeAreaLayoutGuide to apply Auto Layout constraints relative to the safe area.
+NSLayoutConstraint.activate([
+    button.topAnchor.constraint(
+        equalTo: view.safeAreaLayoutGuide.topAnchor,
+        constant: 20
+    ),
+    button.leadingAnchor.constraint(
+        equalTo: view.safeAreaLayoutGuide.leadingAnchor,
+        constant: 20
+    )
+])
+
+Question 8/9: What is NSLayoutConstraint?
+NSLayoutConstraint is a UIKit class used to create and manage Auto Layout constraints programmatically.
+
+It defines relationships between views, such as:
+- Position.
+- Width.
+- Height.
+- Spacing.
+Swift example:
+let widthConstraint = NSLayoutConstraint(
+    item: button,
+    attribute: .width,
+    relatedBy: .equal,
+    toItem: nil,
+    attribute: .notAnAttribute,
+    multiplier: 1,
+    constant: 200
+)
+
+widthConstraint.isActive = true
+
+
+This sets the button's width to 200 points.
+
+A simpler and commonly used approach is:
+button.widthAnchor.constraint(
+    equalToConstant: 200
+).isActive = true
+
+
+Important interview point:
+- NSLayoutConstraint is the class that represents an Auto Layout constraint.
+- isActive = true activates the constraint.
+- NSLayoutConstraint.activate([...]) activates multiple constraints together.
+
+
+
+1. What is UINavigationController?
+A UINavigationController is a UIKit container view controller that manages navigation between multiple screens in a navigation stack.
+
+It provides a navigation bar with features such as:
+- A title for the current screen.
+- A Back button.
+- Navigation between screens using Push and Pop.
+Real-world example:
+
+Imagine a shopping app:
+Home Screen
+
+Product list
+
+
+Tap a product
+Product Details
+
+Back button available
+
+Tap Buy
+Checkout Screen
+
+Back button available
+
+
+All these screens can be managed by one UINavigationController.
+
+Swift example:
+let navigationController = UINavigationController(
+    rootViewController: homeVC
+)
+
+// Navigate to another screen
+navigationController.pushViewController(
+    detailsVC,
+    animated: true
+)
+
+
+Here:
+- UINavigationController manages the screens.
+- homeVC is the first screen (root).
+- pushViewController() navigates to the next screen.
+
+2. What is UITabBarController?
+A UITabBarController is a container view controller that lets users switch between different sections of an app using a tab bar, usually displayed at the bottom of the screen.
+
+Real-world example:
+Selected tab screen
+
+Content for the selected section
+
+
+Home
+
+Search
+
+Favorites
+
+Profile
+
+
+Example of a bottom tab bar
+Swift example:
+let tabBarController = UITabBarController()
+
+tabBarController.viewControllers = [
+    homeVC,
+    searchVC,
+    favoritesVC,
+    profileVC
+]
+
+
+Each tab can contain its own view controller. You can also put a UINavigationController inside each tab to support navigation within that section.
+
+
+view controller.”
+3. What is Navigation Stack?
+A Navigation Stack is a collection of view controllers managed by a UINavigationController.
+
+It follows the LIFO (Last In, First Out) principle.
+
+That means:
+- When you navigate forward, a view controller is added to the top using pushViewController().
+- When you go back, the top view controller is removed using popViewController().
+Example:
+Navigation stack
+CheckoutVC
+Top
+
+Last screen pushed
+
+DetailsVC
+
+HomeVC
+
+Root view controller
+
+Pop removes CheckoutVC and returns to DetailsVC.
+Swift example:
+// Push screens
+navigationController?.pushViewController(
+    detailsVC,
+    animated: true
+)
+
+navigationController?.pushViewController(
+    checkoutVC,
+    animated: true
+)
+
+// Go back
+navigationController?.popViewController(
+    animated: true
+)
+
+“Navigation Stack is a collection of view controllers managed by a UINavigationController. It follows the LIFO principle. When we navigate forward, a view controller is pushed onto the stack, and when we go back, the top view controller is popped from the stack.”
+
+4. Push and Pop Navigation
+Push and Pop are the two main operations used by UINavigationController to navigate between screens.
+
+1. Push
+- Adds a new view controller to the top of the navigation stack.
+- Takes the user to the new screen.
+navigationController?.pushViewController(
+    detailsVC,
+    animated: true
+)
+
+
+2. Pop
+- Removes the current view controller from the top of the stack.
+- Takes the user back to the previous screen.
+navigationController?.popViewController(
+    animated: true
+)
+
+
+5. Present and Dismiss
+UIKit provides two ways to show and close a screen modally.
+
+1. Present
+- Displays another view controller on top of the current screen.
+- Commonly used for login screens, forms, alerts and settings flows.
+let detailsVC = DetailsViewController()
+
+present(detailsVC, animated: true)
+
+
+2. Dismiss
+- Closes the presented view controller.
+- Returns to the presenting screen.
+dismiss(animated: true)
+
+
+Visual example:
+Home Screen
+
+Present another screen
+
+Present
+
+Login Screen
+
+Presented modally
+Dismiss to go back
+
+
+Important difference: Present and Dismiss are modal presentation methods. They don't perform Push and Pop operations on the navigation stack.
+
+
+
+7. How to pass data between ViewControllers?
+There are multiple ways to pass data between view controllers. The most common approach is using properties.
+1. Using Properties
+For example, you want to pass a username from HomeViewController to ProfileViewController.
+
+Step 1: Create a property in ProfileViewController
+class ProfileViewController: UIViewController {
+    var username: String?
+}
+Step 2: Pass the data from HomeViewController
+let profileVC = ProfileViewController()
+
+profileVC.username = "John"
+
+navigationController?.pushViewController(
+    profileVC,
+    animated: true
+)
+Step 3: Access the data in ProfileViewController
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    print(username ?? "")
+}
+Other common ways include:
+1. Delegate pattern: Pass data back from one view controller to another.
+2. Closure: Send data or events back using a closure.
+3. NotificationCenter: Broadcast events or data to interested observers.
+4. Singleton: Share common data through a shared instance.
+For interviews, understand property-based passing and the delegate pattern especially well.
+Your turn 🎯
+Interview question: How can you pass data from one ViewController to another in UIKit?
+
+explain the code line by line
+Of course! Let's understand how data is passed from HomeViewController to ProfileViewController, line by line.
+
+Our goal is to pass the username "John" from one screen to another.
+Step 1: Create a property in ProfileViewController
+class ProfileViewController: UIViewController {
+    var username: String?
+}
+Line-by-line explanation:
+
+Line 1
+class ProfileViewController: UIViewController {
+- Creates a class named ProfileViewController.
+- It inherits from UIViewController.
+- This class represents the Profile screen.
+Line 2
+var username: String?
+- Creates a variable named username.
+- Its type is String?, which means it is an optional String.
+- We use this variable to receive the username from another view controller.
+Line 3
+}
+Closes the class.
+Step 2: Pass data from HomeViewController
+let profileVC = ProfileViewController()
+
+profileVC.username = "John"
+
+navigationController?.pushViewController(
+    profileVC,
+    animated: true
+)
+Line-by-line explanation:
+
+Line 1
+let profileVC = ProfileViewController()
+- Creates an object of ProfileViewController.
+- profileVC is the reference to that object.
+- Think of it as creating the Profile screen.
+Line 2
+profileVC.username = "John"
+- Accesses the username property of the Profile screen.
+- Assigns "John" to it.
+- Now the Profile screen has the username.
+Line 3–6
+navigationController?.pushViewController(
+    profileVC,
+    animated: true
+)
+- navigationController? accesses the navigation controller if one exists.
+- pushViewController() pushes the Profile screen onto the navigation stack.
+- profileVC is the screen we want to open.
+- animated: true enables the navigation animation.
+Step 3: Receive and use the data in ProfileViewController
+override func viewDidLoad() {
+    super.viewDidLoad()
+
+    print(username ?? "")
+}
+Line-by-line explanation:
+
+Line 1
+override func viewDidLoad() {
+- Overrides the viewDidLoad() method.
+- This method runs after the Profile screen's view has loaded.
+Line 2
+super.viewDidLoad()
+- Calls the parent class's implementation of viewDidLoad().
+- This is standard practice when overriding the lifecycle method.
+Line 3
+print(username ?? "")
+- Reads the username passed from HomeViewController.
+- ?? is the nil-coalescing operator.
+- If username is nil, it uses an empty string instead.
+Output:
+John
+Complete flow
+HomeViewController
+
+Creates ProfileViewController
+username = "John"
+Passes username and pushes screen
+ProfileViewController
+
+Receives username through its property
+Displays John
+Remember this important concept:
+
+We create a property in the destination ViewController, assign a value to that property from the source ViewController, and then navigate to the destination.
+1. What are Protocols?
+A Protocol in Swift is a blueprint that defines properties and methods that a class, struct, or enum must implement when it adopts that protocol.
+
+In simple words, a protocol defines what something should do, but not necessarily how it should do it.
+Practical example
+Imagine we have a protocol called LoginDelegate.
+protocol LoginDelegate {
+    func didLogin(username: String)
+}
+
+
+Here:
+- protocol LoginDelegate creates a protocol.
+- func didLogin(username: String) defines a requirement.
+- Any type adopting this protocol must implement that method.
+Now let's adopt the protocol:
+class HomeViewController: UIViewController, LoginDelegate {
+
+    func didLogin(username: String) {
+        print("Welcome \(username)")
+    }
+}
+
+
+Here:
+- HomeViewController adopts LoginDelegate.
+- It implements the required didLogin() method.
+- When this method is called, it prints the username.
+Why are protocols useful in UIKit?
+Protocols are commonly used for:
+- Delegate patterns.
+- Communication between ViewControllers.
+- UITableView and UICollectionView data sources and delegates.
+
+2. What are Delegates?
+A Delegate is a design pattern in Swift that allows one object to communicate with another object through a protocol.
+
+In simple words:
+
+One object gives responsibility to another object to perform a task or notify it when something happens.
+Real-world UIKit example
+Imagine a LoginViewController and a HomeViewController.
+- User logs in from LoginViewController.
+- After successful login, LoginViewController informs HomeViewController.
+- HomeViewController receives the username.
+We can achieve this using Delegation.
+
+Step 1: Create a protocol
+protocol LoginDelegate: AnyObject {
+    func didLogin(username: String)
+}
+
+
+Step 2: Create a delegate property in LoginViewController
+class LoginViewController: UIViewController {
+
+    weak var delegate: LoginDelegate?
+
+    func loginButtonTapped() {
+        delegate?.didLogin(username: "John")
+    }
+}
+
+
+Step 3: Conform to the protocol in HomeViewController
+class HomeViewController: UIViewController, LoginDelegate {
+
+    func didLogin(username: String) {
+        print("Welcome \(username)")
+    }
+}
+
+
+Step 4: Connect the delegate
+let loginVC = LoginViewController()
+loginVC.delegate = self
+
+
+Here, self refers to the HomeViewController instance.
+
+Now when loginButtonTapped() is called, HomeViewController receives the username through didLogin().
+Important points
+- Delegate communication usually uses protocols.
+- The object sending the notification has a delegate property.
+- The object receiving the notification conforms to the protocol.
+- We commonly use weak for delegate references to avoid retain cycles.
+
+3. What are Closures?
+A Closure in Swift is a self-contained block of code that can be stored in a variable, passed as an argument, and executed later.
+
+In simple words, a closure is like a function that you can store and pass around.
+Simple example
+let greet = {
+    print("Hello")
+}
+
+greet()
+
+
+Explanation:
+- let greet creates a constant to store the closure.
+- { print("Hello") } is the closure.
+- greet() executes the closure.
+Closure with parameters
+let greetUser = { (name: String) in
+    print("Hello \(name)")
+}
+
+greetUser("John")
+
+
+Here:
+- name: String is the input parameter.
+- in separates the parameters from the closure's body.
+- greetUser("John") calls the closure and passes "John".
+Practical UIKit example
+Closures are commonly used for button actions and callbacks.
+let buttonAction = {
+    print("Button tapped")
+}
+
+button.addAction(
+    UIAction { _ in
+        buttonAction()
+    },
+    for: .touchUpInside
+)
+
+
+When the button is tapped, the closure executes.
+
+
+4. What are Completion Handlers?
+A Completion Handler is a closure that gets executed when a particular task finishes.
+
+In simple words: It tells us when an operation is completed and allows us to perform another action afterward.
+Practical example
+Imagine downloading an image from the internet.
+1. We start downloading the image.
+2. The download takes some time.
+3. Once the download finishes, the completion handler executes.
+func downloadImage(completion: () -> Void) {
+
+    print("Downloading image...")
+
+    // Imagine download finishes here
+
+    completion()
+}
+
+
+Calling the function:
+downloadImage {
+    print("Download completed!")
+}
+
+
+Output:
+Downloading image...
+Download completed!
+
+
+Understanding the code
+- completion: () -> Void means the function accepts a closure.
+- () means the closure takes no parameters.
+- Void means it returns nothing.
+- completion() executes the closure when the task finishes.
+UIKit example: Completion handlers are commonly used with animations:
+
+5. What is an Optional in Swift?
+An Optional is a type that can hold either a value or nil.
+
+In simple words, it means a variable may or may not contain a value.
+Example
+var username: String? = "John"
+var email: String? = nil
+
+
+Here:
+- username contains "John".
+- email contains no value (nil).
+- The ? makes the String optional.
+How do we access an Optional?
+1. Optional Binding
+if let name = username {
+    print(name)
+}
+
+
+Checks whether username contains a value. If it does, that value is safely assigned to name.
+
+2. Nil-Coalescing Operator
+print(username ?? "Guest")
+
+
+If username is nil, it uses "Guest" instead.
+
+3. Force Unwrapping
+print(username!)
+
+
+Forcefully accesses the value. This can cause a crash if the value is nil, so use it carefully.
+Why do we use Optionals?
+Optionals help prevent errors when a value might be missing.
+
+For example, a user might not have entered their email address, so we can represent it as String?.
+
+6. What are Extensions?
+An Extension in Swift allows us to add new functionality to an existing class, struct, enum, or protocol without modifying its original source code.
+
+In simple words, extensions allow us to add new methods, computed properties, and initializers to existing types.
+Practical example
+Suppose we have a UIViewController and want to add a reusable method to it.
+extension UIViewController {
+
+    func showMessage() {
+        print("Hello from extension")
+    }
+}
+
+
+Now any UIViewController subclass can use this method:
+class HomeViewController: UIViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        showMessage()
+    }
+}
+
+Output:
+Hello from extension
+
+
+Why do we use Extensions?
+- To organize code.
+- To add reusable functionality.
+- To avoid repeating the same code.
+- To make existing types easier to use.
+Important interview point: Extensions cannot add stored properties to an existing type, but they can add computed properties.
+
+
+8. Strong vs Weak References
+In Swift, Strong and Weak references determine how references affect an object's lifetime in memory.
+1. Strong Reference
+- A strong reference keeps an object alive in memory.
+- By default, class references are strong.
+- ARC does not deallocate the object while at least one strong reference exists.
+class Person {
+    var name = "John"
+}
+
+var person1: Person? = Person()
+var person2 = person1
+
+
+Here:
+- person1 strongly references the object.
+- person2 also strongly references the same object.
+- The object stays in memory while either strong reference exists.
+2. Weak Reference
+- A weak reference does not keep an object alive.
+- If the object is deallocated, the weak reference automatically becomes nil.
+- A weak reference must be optional.
+class Person {
+    var name = "John"
+}
+
+weak var person1: Person?
+
+
+Here, person1 does not keep a Person object alive.
+Difference
+Strong	Weak
+Keeps object alive	Doesn't keep object alive
+Increases reference count	Doesn't increase reference count
+Can contribute to retain cycles	Commonly used to prevent retain cycles
+Can be non-optional	Must be optional
+
+Why is weak important in UIKit?
+Consider a ViewController and its delegate.
+weak var delegate: LoginDelegate?
+
+
+We generally use weak for delegate references to avoid retain cycles.
+
+A retain cycle happens when two objects strongly reference each other, preventing ARC from deallocating them.
+
+
+
+14. What is Swipe to Delete?
+Swipe to Delete is a UITableView feature that allows users to delete a row by swiping it, usually from right to left.
+
+For example, in a Messages app, users can swipe a conversation to delete it.
+
+Practical Swift example:
+func tableView(
+    _ tableView: UITableView,
+    commit editingStyle: UITableViewCell.EditingStyle,
+    forRowAt indexPath: IndexPath
+) {
+    if editingStyle == .delete {
+        names.remove(at: indexPath.row)
+        tableView.deleteRows(
+            at: [indexPath],
+            with: .automatic
+        )
+    }
+}
+
+
+Let's understand the important parts:
+1. commit editingStyle: Called when the user performs an editing action, such as deleting a row.
+2. editingStyle == .delete: Checks whether the action is a delete.
+3. names.remove(at: indexPath.row): Removes the selected item from the data array.
+4. deleteRows(at:with:): Animates the removal of that row from the table view.
+Important: The data source must be updated before calling deleteRows, otherwise the table view and data array can become inconsistent.
+
+
+
+13. What is the difference between reloadData and reloadRows?
+Both are UITableView methods used to refresh the table view when data changes.
+
+1. reloadData()
+
+Reloads the entire table view.
+tableView.reloadData()
+
+
+For example, if you add or remove multiple items, you can reload the entire table.
+
+2. reloadRows(at:with:)
+
+Reloads only the specified rows instead of refreshing the entire table.
+tableView.reloadRows(
+    at: [IndexPath(row: 2, section: 0)],
+    with: .automatic
+)
+
+
+This reloads only the third row in section 0.
+Difference
+reloadData()	                 reloadRows()
+Reloads the entire table	   Reloads specific rows
+Used when many items change	   Used when particular rows change
+No indexPath required	           Requires indexPath values
+
+
+
+12. What are Multiple Sections in UITableView?
+Multiple sections allow us to divide a table view into different groups of rows.
+
+For example, in a Contacts app:
+Favourites
+John
+Alex
+
+Other Contacts
+Sam
+David
+Mike
+
+Here:
+- Section 0 → Favourites
+- Section 1 → Other Contacts
+Each section can contain multiple rows.
+
+Important data source methods:
+func numberOfSections(in tableView: UITableView) -> Int {
+    return 2
+}
+
+
+This tells the table view to display 2 sections.
+func tableView(
+    _ tableView: UITableView,
+    numberOfRowsInSection section: Int
+) -> Int {
+    if section == 0 {
+        return 2
+    } else {
+        return 3
+    }
+}
+
+
+This specifies how many rows each section contains.
+
+11. What is Dynamic Cell Height?
+Dynamic cell height means the height of a table view cell can automatically adjust based on its content.
+
+For example:
+- A short message needs less height.
+- A long message needs more height.
+- A product description with multiple lines needs more space.
+
+
+
+
+
+
+
+
+kodeco.com
+
+
+Practical Swift example:
+tableView.rowHeight = UITableView.automaticDimension
+tableView.estimatedRowHeight = 100
+
+
+- automaticDimension: Allows UITableView to calculate the cell height based on its content and Auto Layout constraints.
+- estimatedRowHeight: Provides an estimated height to help UITableView manage scrolling efficiently.
+For this to work properly, the cell's UI elements need complete Auto Layout constraints from the top to the bottom of the cell's content view.
+
+
+
+
+10. What is didSelectRowAt?
+didSelectRowAt is a UITableViewDelegate method that gets called when the user taps a particular row in the table view.
+
+We use it to handle row selection.
+
+Practical example:
+func tableView(
+    _ tableView: UITableView,
+    didSelectRowAt indexPath: IndexPath
+) {
+    print("Selected row: \(indexPath.row)")
+}
+
+
+For example, if the user taps the third row, indexPath.row will be 2 because row indexing starts from zero.
+
+Real-world use case:
+
+Imagine a contact list. When the user taps John, we navigate to John's profile screen.
+func tableView(
+    _ tableView: UITableView,
+    didSelectRowAt indexPath: IndexPath
+) {
+    let selectedName = names[indexPath.row]
+    print(selectedName)
+}
+
+
+Remember:
+- cellForRowAt → Provides the cell.
+- didSelectRowAt → Handles the user's tap on a cell.
+
+
+
+9. What is cellForRowAt?
+cellForRowAt is a UITableViewDataSource method that provides and configures the cell for a particular row.
+
+It tells the table view what content each row should display.
+
+Example:
+func tableView(
+    _ tableView: UITableView,
+    cellForRowAt indexPath: IndexPath
+) -> UITableViewCell {
+
+    let cell = tableView.dequeueReusableCell(
+        withIdentifier: "cell",
+        for: indexPath
+    )
+
+    cell.textLabel?.text = names[indexPath.row]
+
+    return cell
+}
+
+
+Here:
+1. indexPath tells us which row needs a cell.
+2. dequeueReusableCell gets a reusable cell.
+3. names[indexPath.row] gets the corresponding name.
+4. We set that name as the cell's text.
+5. return cell gives the configured cell back to the table view.
+Remember:
+- numberOfRowsInSection → How many rows?
+- cellForRowAt → What should each row display?
+
+
+
+
+
+
+
+
+
+8. What is numberOfRowsInSection?
+We have already used this method, but let's understand it as a separate interview question.
+
+numberOfRowsInSection is a UITableViewDataSource method that tells the table view how many rows should be displayed in a particular section.
+
+Example:
+let names = ["John", "Alex", "Sam"]
+
+func tableView(
+    _ tableView: UITableView,
+    numberOfRowsInSection section: Int
+) -> Int {
+    return names.count
+}
+
+
+Since the array contains 3 names, this method returns 3.
+
+
+
+7. What is dequeueReusableCell?
+dequeueReusableCell is a method used to retrieve a reusable cell from the table view's reuse queue.
+
+In simple words, instead of creating a new cell every time, we ask the table view:
+
+"Do you have an old cell that I can reuse?"
+
+If one is available, it returns that cell. Otherwise, we create one using the registered cell configuration.
+
+Example:
+let cell = tableView.dequeueReusableCell(
+    withIdentifier: "cell",
+    for: indexPath
+)
+
+
+Let's understand:
+- tableView: Our table view.
+- dequeueReusableCell: Gets a reusable cell.
+- withIdentifier: "cell": Identifies which type of cell we need.
+- for: indexPath: Specifies the row and section.
+- cell: Stores the returned reusable cell.
+Before using this method, we must register the cell or connect it through Storyboard.
+
+Important: The for: indexPath version expects a registered cell and returns a cell rather than an optional.
+
+
+
+
+
+
+
+6. What is Cell Reusability?
+UITableView uses cell reusability to avoid creating new cells every time the user scrolls.
+
+Imagine a list containing 1,000 products, but only 10 rows are visible on the screen.
+
+Instead of creating 1,000 cells, UITableView reuses the cells that move off-screen to display new data.
+
+
+
+
+
+5. What is a Custom TableView Cell?
+A Custom TableView Cell is a cell that we design ourselves instead of using the default UITableViewCell appearance.
+
+
+
+
+
+4. What is UITableViewCell?
+UITableViewCell is a reusable UI component that represents one row inside a UITableView.
+
+For example, if you have a contact list:
+
+John
+
+9876543210
+
+
+
+
+Alex
+
+9876543211
+
+
+
+
+Sam
+
+9876543212
+
+
+
+Each contact row is represented by a UITableViewCell.
+
+Practical Swift example:
+let cell = UITableViewCell(style: .default,
+                           reuseIdentifier: "cell")
+
+cell.textLabel?.text = "John"
+
+
+Here:
+- UITableViewCell() creates a cell.
+- style: .default sets its standard appearance.
+- reuseIdentifier identifies the cell for reuse.
+- textLabel?.text sets the text displayed inside it.
+
+
+
+3. What is UITableViewDelegate?
+UITableViewDelegate is a protocol used to handle user interactions and control the appearance and behavior of a table view.
+
+For example:
+- Detecting when a user taps a row.
+- Setting dynamic row heights.
+- Handling row selection.
+- Responding to editing actions.
+Practical example:
+class ViewController: UIViewController, UITableViewDelegate {
+
+    func tableView(
+        _ tableView: UITableView,
+        didSelectRowAt indexPath: IndexPath
+    ) {
+        print("Selected row: \(indexPath.row)")
+    }
+}
+
+
+Here, didSelectRowAt gets called when the user taps a row.
+
+Remember the difference:
+- UITableViewDataSource → Provides data to the table view.
+- UITableViewDelegate → Handles interactions and appearance.
+
+
+
+
+
+
+
+2. What is UITableViewDataSource?
+UITableViewDataSource is a protocol that provides the data displayed in a table view.
+
+It tells the table view:
+- How many rows to display.
+- What content to show in each row.
+- How many sections are needed.
+Two important methods are:
+func tableView(
+    _ tableView: UITableView,
+    numberOfRowsInSection section: Int
+) -> Int
+
+func tableView(
+    _ tableView: UITableView,
+    cellForRowAt indexPath: IndexPath
+) -> UITableViewCell
+
+
+Simple example:
+class ViewController: UIViewController, UITableViewDataSource {
+
+    let names = ["John", "Alex", "Sam"]
+
+    func tableView(_ tableView: UITableView,
+                   numberOfRowsInSection section: Int) -> Int {
+        return names.count
+    }
+
+    func tableView(_ tableView: UITableView,
+                   cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = UITableViewCell()
+        cell.textLabel?.text = names[indexPath.row]
+        return cell
+    }
+}
+
+
+Here, the data source tells the table view to display 3 rows and provides the name for each row.
+
+
+
+Of course! Let's understand this code line by line in simple terms.
+1. Class declaration
+class ViewController: UIViewController, UITableViewDataSource {
+
+
+- class ViewController: Creates a class named ViewController.
+- UIViewController: Means this class is a view controller and can manage a screen.
+- UITableViewDataSource: Means this class agrees to provide data to a table view.
+In simple words, our ViewController is responsible for providing data to the table.
+2. Creating an array
+let names = ["John", "Alex", "Sam"]
+
+
+- let: Creates a constant (cannot be reassigned).
+- names: Name of the variable.
+- ["John", "Alex", "Sam"]: An array containing three names.
+This is the data we want to display in our table view.
+3. numberOfRowsInSection
+func tableView(
+    _ tableView: UITableView,
+    numberOfRowsInSection section: Int
+) -> Int {
+    return names.count
+}
+
+
+This method tells the table view how many rows it needs to display.
+- func: Declares a function.
+- tableView: The method belongs to the UITableViewDataSource protocol.
+- _ tableView: The table view asking for the number of rows. _ means we don't need to use an external argument label when calling it.
+- numberOfRowsInSection: Method that provides the number of rows in a section.
+- section: Int: The section number.
+- -> Int: The method returns an integer.
+- return names.count: Returns the number of elements in the names array.
+
+4. cellForRowAt
+func tableView(
+    _ tableView: UITableView,
+    cellForRowAt indexPath: IndexPath
+) -> UITableViewCell {
+
+
+This method tells the table view what content to display inside each row.
+- cellForRowAt: Method called when the table view needs a cell for a particular row.
+- indexPath: Tells us the location of that row.
+- IndexPath: Contains the section number and row number.
+- -> UITableViewCell: Means this method must return a table view cell.
+For example:
+- First row has index 0.
+- Second row has index 1.
+- Third row has index 2.
+5. Creating a cell
+let cell = UITableViewCell()
+
+
+Creates a new table view cell.
+
+Think of a cell as one individual row in the table.
+6. Setting the cell text
+cell.textLabel?.text = names[indexPath.row]
+
+
+Let's break this down:
+- cell: The cell we created.
+- textLabel: The default text label inside UITableViewCell.
+- ?.: Optional chaining, because textLabel is optional.
+- text: The text displayed in the label.
+- names[indexPath.row]: Gets the name from the array using the current row number.
+
+7. Returning the cell
+return cell
+
+Returns the configured cell to the table view so it can display it.
+
+
+1. What is UICollectionView?
+UICollectionView is a UIKit component used to display data in a flexible layout, such as a grid or a horizontally scrolling list.
+
+let layout = UICollectionViewFlowLayout()
+
+let collectionView = UICollectionView(
+    frame: .zero,
+    collectionViewLayout: layout
+)
+
+view.addSubview(collectionView)
+
+4. What is UICollectionViewCell?
+UICollectionViewCell is a reusable UI component that represents a single item inside a UICollectionView.
+
+For example, in an Instagram-style photo gallery, each photo is displayed inside a separate
+
+5. What is UICollectionViewFlowLayout?
+UICollectionViewFlowLayout is a layout object that arranges collection view cells in a sequential flow.
+
+It supports:
+- Vertical scrolling layouts.
+- Horizontal scrolling layouts.
+- Spacing between cells.
+- Cell sizes.
+- Section insets (spacing around sections).
+Practical Swift example:
+let layout = UICollectionViewFlowLayout()
+
+layout.scrollDirection = .vertical
+layout.itemSize = CGSize(width: 100, height: 100)
+layout.minimumInteritemSpacing = 10
+layout.minimumLineSpacing = 10
+
+
+7. What is Grid Layout?
+Grid Layout means arranging collection view items in rows and columns.
+
+let layout = UICollectionViewFlowLayout()
+
+layout.scrollDirection = .vertical
+layout.itemSize = CGSize(width: 100, height: 100)
+
+let collectionView = UICollectionView(
+    frame: .zero,
+    collectionViewLayout: layout
+)
+
+
+Here:
+- scrollDirection = .vertical → Items scroll vertically.
+- itemSize → Each item is 100 × 100 points.
+- UICollectionViewFlowLayout arranges the items in a grid-like flow, depending on available space and spacing.
+
+
+
+10. What is Compositional Layout?
+UICollectionViewCompositionalLayout is a modern, flexible layout system in UIKit used to create complex collection view layouts.
+
+Unlike UICollectionViewFlowLayout, which arranges items in a sequential flow, compositional layout allows us to combine different layouts within the same collection view.
+
+For example, a shopping app could have:
+- A horizontally scrolling banner.
+- A grid of products.
+- A horizontal list of recommended items.
+asic structure:
+
+Compositional Layout has four main building blocks:
+1. Item – Individual cell.
+2. Group – Contains one or more items.
+3. Section – Contains groups.
+4. Layout – Contains one or more sections.
+Simple code example:
+let layout = UICollectionViewCompositionalLayout {
+    sectionIndex, environment in
+
+    let itemSize = NSCollectionLayoutSize(
+        widthDimension: .fractionalWidth(1.0),
+        heightDimension: .fractionalHeight(1.0)
+    )
+
+    let item = NSCollectionLayoutItem(
+        layoutSize: itemSize
+    )
+
+    let groupSize = NSCollectionLayoutSize(
+        widthDimension: .fractionalWidth(1.0),
+        heightDimension: .absolute(150)
+    )
+
+    let group = NSCollectionLayoutGroup.horizontal(
+        layoutSize: groupSize,
+        subitems: [item]
+    )
+
+    return NSCollectionLayoutSection(group: group)
+}
+
+
+Remember:
+- UICollectionViewFlowLayout → Common, sequential layouts.
+- UICollectionViewCompositionalLayout → Complex and flexible layouts, including different layouts for different sections.
+
+
+n: compositional layout allows us to create different layouts within different sections of the same collection view.

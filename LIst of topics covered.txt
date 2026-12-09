@@ -1,0 +1,171 @@
+LIst of topics covered 
+A.SNAPKIT
+
+1. SnapKit Fundamentals4/8 completed[x] What is SnapKit?
+[x] Why do we use SnapKit?
+[x] What is Auto Layout?
+[x] SnapKit vs NSLayoutConstraint
+[ ] How to install SnapKit using Swift Package Manager?
+[ ] How to import SnapKit?
+[ ] What is the meaning of the snp property?
+[ ] How to create constraints programmatically?
+
+
+2. Basic Constraint Syntax0/10 completed[ ] What is makeConstraints?
+[ ] What is updateConstraints?
+[ ] What is remakeConstraints?
+[ ] What is make.edges.equalToSuperview()?
+[ ] What is make.center.equalToSuperview()?
+[ ] What is make.width.equalTo()?
+[ ] What is make.height.equalTo()?
+[ ] What is make.size.equalTo()?
+[ ] What is make.leading.equalTo()?
+[ ] What is make.trailing.equalTo()?
+
+
+3. Positioning and Alignment0/10 completed[ ] How to set top constraint?
+[ ] How to set bottom constraint?
+[ ] How to set leading constraint?
+[ ] How to set trailing constraint?
+[ ] How to center a view horizontally?
+[ ] How to center a view vertically?
+[ ] How to align two views?
+[ ] How to position one view relative to another?
+[ ] How to set equal width constraints?
+[ ] How to set equal height constraints?
+
+
+4. Spacing and Dimensions0/9 completed[ ] How to provide constant spacing?
+[ ] How to use offset()?
+[ ] What is inset()?
+[ ] Difference between offset and inset?
+[ ] How to set fixed width and height?
+[ ] How to set minimum width and height?
+[ ] How to set maximum width and height?
+[ ] How to set width relative to another view?
+[ ] How to set height relative to another view?
+
+
+5. Superview and Safe Area0/6 completed[ ] What is equalToSuperview()?
+[ ] How to add constraints to superview?
+[ ] How to use safeAreaLayoutGuide with SnapKit?
+[ ] How to set top and bottom safe area constraints?
+[ ] How to handle different screen sizes?
+[ ] How to create full-screen layouts?
+
+6. Constraint Updates0/10 completed[ ] Difference between makeConstraints and updateConstraints?
+[ ] Difference between updateConstraints and remakeConstraints?
+[ ] When should you use remakeConstraints?
+[ ] How to update width dynamically?
+[ ] How to update height dynamically?
+[ ] How to update spacing dynamically?
+[ ] How to change constraints based on conditions?
+[ ] How to store and update constraint references?
+[ ] What is Constraint reference?
+[ ] How to activate and deactivate constraints?
+
+3. Multiple View Layouts0/10 completed[ ] 
+[ ]How to create vertical layouts?
+[ ] How to create horizontal layouts?
+[ ] How to create login screen using SnapKit?
+[ ] How to create a form using SnapKit?
+[ ] How to create a custom UITableViewCell?
+[ ] How to create a custom UICollectionViewCell?
+[ ] How to create nested views?
+[ ] How to create responsive layouts?
+[ ] How to work with UIScrollView and SnapKit?
+[ ] How to work with UIStackView and SnapKit?
+
+4. Constraint Management1/8 completed[ ] What is Constraint activation?
+[x] How to deactivate a constraint?
+[ ] How to update an existing constraint?
+[ ] How to avoid duplicate constraints?
+[ ] How to avoid conflicting constraints?
+[ ] How to debug SnapKit layout issues?
+[ ] How to handle ambiguous layouts?
+[ ] How to handle unsatisfiable constraints?
+
+5. SnapKit with UIKit0/7 completed[ ] How to use SnapKit inside UIViewController?
+[ ] How to use SnapKit inside custom UIView?
+[ ] How to use SnapKit in UITableViewCell?
+[ ] How to use SnapKit in UICollectionViewCell?
+[ ] How to create reusable UI components?
+[ ] How to use SnapKit with safe areas?
+[ ] How to create layouts without Storyboards?
+
+
+B.UIKIT
+1. UIKit Fundamentals0/9 completed[ ] What is UIKit?
+[ ] UIKit vs SwiftUI
+[ ] What is UIView?
+[ ] What is UIViewController?
+[ ] UIView vs UIViewController
+[ ] What is UIWindow?
+[ ] What is View Hierarchy?
+[ ] What are Storyboards and XIBs?
+[ ] What is MVC architecture?
+
+2. UIViewController Lifecycle0/8 completed[ ] What is the ViewController lifecycle?
+[ ] What is loadView()?
+[ ] What is viewDidLoad()?
+[ ] What is viewWillAppear()?
+[ ] What is viewDidAppear()?
+[ ] What is viewWillDisappear()?
+[ ] What is viewDidDisappear()?
+[ ] viewDidLoad vs viewWillAppear
+
+
+3. Basic UI Components0/9 completed[ ] UILabel
+[ ] UIButton
+[ ] UITextField
+[ ] UITextView
+[ ] UIImageView
+[ ] UIScrollView
+[ ] UIStackView
+[ ] UIAlertController
+[ ] UIActivityIndicatorView
+
+
+4. Auto Layout Basics0/9 completed[ ] What is Auto Layout?
+[ ] What are constraints?
+[ ] Leading and trailing constraints
+[ ] Top and bottom constraints
+[ ] Center X and Center Y
+[ ] Width and height constraints
+[ ] What is Safe Area?
+[ ] What is NSLayoutConstraint?
+[ ] What is NSLayoutAnchor?
+
+5. Navigation Basics0/7 completed[ ] What is UINavigationController?
+[ ] What is UITabBarController?
+[ ] What is Navigation Stack?
+[ ] Push and Pop navigation
+[ ] Present and Dismiss
+[ ] Push vs Present
+[ ] How to pass data between ViewControllers?
+
+6. Swift Concepts Required for UIKit0/8 completed[ ] What are Protocols?
+[ ] What are Delegates?
+[ ] What are Closures?
+[ ] What are Completion Handlers?
+[ ] What is Optional?
+[ ] What are Extensions?
+[ ] What is ARC?
+[ ] Strong vs Weak references
+
+
+A. UITableView (14)
+- [ ] What is UITableView?
+- [ ] UITableViewDataSource
+- [ ] UITableViewDelegate
+- [ ] UITableViewCell
+- [ ] Custom TableView Cell
+- [ ] Cell Reusability
+- [ ] dequeueReusableCell
+- [ ] numberOfRowsInSection
+- [ ] cellForRowAt
+- [ ] didSelectRowAt
+- [ ] Dynamic Cell Height
+- [ ] Multiple Sections
+- [ ] reloadData vs reloadRows
+- [ ] Swipe to Delete
